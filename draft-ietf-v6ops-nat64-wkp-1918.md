@@ -97,7 +97,7 @@ DNS64 servers) that utilize the WKP in order to maximize compatibility.
 
 Because public DNS64 resolvers are not expected to return A records or synthesize AAAA records containing non-globally reachable IPv4 addresses, it might appear that using public DNS64 prevents hosts from accessing non-globally reachable IPv4 destinations anyway.
 However, this is not the case.
-Even if public DNS64 is used, hosts may still need to access non-globally reachable IPv4 destinations in several scenarios, including, but limited to:
+Even if public DNS64 is used, hosts may still need to access non-globally reachable IPv4 destinations in several scenarios, including, but not limited to:
 
 * IPv4 literals: The network signals public DNS64 servers to hosts, but hosts must reach certain IPv4 destinations directly by their IPv4 addresses without using DNS.
 * Split-horizon DNS: Dedicated internal DNS servers resolve private corporate zones, while all other queries are forwarded to a public DNS64 server.
