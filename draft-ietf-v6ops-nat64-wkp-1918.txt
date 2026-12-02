@@ -5,8 +5,8 @@
 IPv6 Operations                                                W. Kumari
 Internet-Draft                                                J. Linkova
 Updates: 6052 (if approved)                                  Google, LLC
-Intended status: Standards Track                        25 November 2026
-Expires: 29 May 2027
+Intended status: Standards Track                         2 December 2026
+Expires: 5 June 2027
 
 
   Using the Well-Known IPv6 Prefix to Represent Non-Globally Reachable
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 29 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -129,7 +129,7 @@ Table of Contents
    from accessing non-globally reachable IPv4 destinations anyway.
    However, this is not the case.  Even if public DNS64 is used, hosts
    may still need to access non-globally reachable IPv4 destinations in
-   several scenarios, including, but limited to:
+   several scenarios, including, but not limited to:
 
    *  IPv4 literals: The network signals public DNS64 servers to hosts,
       but hosts must reach certain IPv4 destinations directly by their
