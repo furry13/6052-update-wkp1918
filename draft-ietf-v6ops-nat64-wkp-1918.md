@@ -131,7 +131,7 @@ networks, it is desirable to allow translators to use a single prefix
 globally reachable or non-globally reachable status.
 In particular, allowing translators to use the WKP to represent
 private IPv4 addresses (e.g., [RFC1918] and [RFC6598]) will improve
-the utility of the WKP in enterprise networks, in particular.
+the utility of the WKP in enterprise networks.
 
 This document updates {{!RFC6052}} to relax a restriction on the use of the WKP ({{update}}). {{sec-example}} provides examples to illustrate the updated behavior.
 Note that while other documents (such as {{?RFC6877}}) mention limitations on using CLAT to reach private IPv4 addresses, this document focuses solely on {{!RFC6052}}.
@@ -252,7 +252,7 @@ Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or 
 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
-Forwarding of packets with destination non-globally reachable addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
+Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
 
 # Security Considerations {#security}
 
@@ -357,4 +357,4 @@ administrative policy configures it to drop such packet.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
