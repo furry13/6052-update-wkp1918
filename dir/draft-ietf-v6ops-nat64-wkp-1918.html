@@ -1190,10 +1190,13 @@ translated.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
                 <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-existing-behavior" class="internal xref">Existing Behavior</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
-                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-use-of-network-specific-or-" class="internal xref">Use of Network-Specific or Local-Use Prefix</a></p>
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-coexistence-and-incremental" class="internal xref">Coexistence and Incremental Deployment</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
-                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-monitoring-translator-behav" class="internal xref">Monitoring Translator Behaviors</a></p>
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-use-of-network-specific-or-" class="internal xref">Use of Network-Specific or Local-Use Prefix</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-monitoring-translator-behav" class="internal xref">Monitoring Translator Behaviors</a></p>
 </li>
             </ul>
 </li>
@@ -1400,34 +1403,103 @@ cannot be non-globally reachable was based
 on the restriction in <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> that no longer applies.<a href="#section-4.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="use-of-network-specific-or-local-use-prefix">
+<div id="coexistence-and-incremental-deployment">
 <section id="section-4.2">
-        <h3 id="name-use-of-network-specific-or-">
-<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-use-of-network-specific-or-" class="section-name selfRef">Use of Network-Specific or Local-Use Prefix</a>
+        <h3 id="name-coexistence-and-incremental">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-coexistence-and-incremental" class="section-name selfRef">Coexistence and Incremental Deployment</a>
         </h3>
-<p id="section-4.2-1">Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
+<p id="section-4.2-1">In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
+To fully benefit from the proposed changes, both the CLAT and the PLAT must support the updated behavior.
+If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
+If a CLAT does not support the proposed changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">Consequently, an incremental rollout is straightforward and fully backward-compatible.
+Once an operator enables the updated behavior on the PLAT, upgraded CLAT clients can immediately benefit from it, while behavior for legacy CLAT clients remains completely unchanged.
+Furthermore, as recommended in <a href="#security" class="auto internal xref">Section 5</a>, existing managed PLAT implementations should maintain their default behavior out-of-the-box and provide administrative configurability.
+This ensures that the migration from legacy to updated translation behavior remains entirely under administrator control.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">The following table summarizes the end-to-end outcomes across all combinations of legacy and updated translator implementations:<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">CLAT Implementation</th>
+              <th class="text-left" rowspan="1" colspan="1">PLAT Implementation</th>
+              <th class="text-left" rowspan="1" colspan="1">Resulting Behavior</th>
+              <th class="text-left" rowspan="1" colspan="1">Operational Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Legacy</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Legacy</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">Legacy translation rules applied.</td>
+              <td class="text-left" rowspan="1" colspan="1">Baseline pre-update behavior.</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Legacy</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Updated</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">Legacy translation rules applied.</td>
+              <td class="text-left" rowspan="1" colspan="1">Fully backward-compatible; no impact on legacy clients.</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Updated</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Legacy</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">CLAT transmits packets; PLAT drops them.</td>
+              <td class="text-left" rowspan="1" colspan="1">Functionally unchanged from legacy (traffic fails as before).</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Updated</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <strong>Updated</strong>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">Updated translation rules applied end-to-end.</td>
+              <td class="text-left" rowspan="1" colspan="1">Full functionality and intended operational benefits realized.</td>
+            </tr>
+          </tbody>
+        </table>
+</section>
+</div>
+<div id="use-of-network-specific-or-local-use-prefix">
+<section id="section-4.3">
+        <h3 id="name-use-of-network-specific-or-">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-use-of-network-specific-or-" class="section-name selfRef">Use of Network-Specific or Local-Use Prefix</a>
+        </h3>
+<p id="section-4.3-1">Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span> does not preclude the removal of
-<span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2-2">Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use   <br>
+<span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use   <br>
 IPv4 address is not prohibited by <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>.
 The changes specified in this document are not impactful to networks using NSPs or the Local-Use
-prefix as defined in <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span>.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
-<p id="section-4.2-3">As discussed in <a href="#introduction" class="auto internal xref">Section 1</a>, utilizing an NSP or
+prefix as defined in <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span>.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+<p id="section-4.3-3">As discussed in <a href="#introduction" class="auto internal xref">Section 1</a>, utilizing an NSP or
 the Local-Use prefix will typically prevent the use of a public DNS64
 resolver in the vast majority of cases, as large scale public DNS64 resolvers
-use the WKP to maximize compatibility.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+use the WKP to maximize compatibility.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="monitoring-translator-behaviors">
-<section id="section-4.3">
+<section id="section-4.4">
         <h3 id="name-monitoring-translator-behav">
-<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-monitoring-translator-behav" class="section-name selfRef">Monitoring Translator Behaviors</a>
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-monitoring-translator-behav" class="section-name selfRef">Monitoring Translator Behaviors</a>
         </h3>
-<p id="section-4.3-1">Given that distinct behaviors may be exposed by existing and future implementations, it is <span class="bcp14">RECOMMENDED</span> that managed translators
-support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).<a href="#section-4.3-1" class="pilcrow">¶</a></p>
-<p id="section-4.3-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.4" class="relref">Section 4.6.4</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
-<p id="section-4.3-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.3-3" class="pilcrow">¶</a></p>
-<p id="section-4.3-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
+<p id="section-4.4-1">Given that distinct behaviors may be exposed by existing and future implementations, it is <span class="bcp14">RECOMMENDED</span> that managed translators
+support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.4" class="relref">Section 4.6.4</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+<p id="section-4.4-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1643,7 +1715,7 @@ administrative policy configures it to drop such packet.<a href="#appendix-B.2-3
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">

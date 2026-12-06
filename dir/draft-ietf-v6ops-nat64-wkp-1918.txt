@@ -83,8 +83,9 @@ Table of Contents
    3.  RFC 6052 Update
    4.  Operational Considerations
      4.1.  Existing Behavior
-     4.2.  Use of Network-Specific or Local-Use Prefix
-     4.3.  Monitoring Translator Behaviors
+     4.2.  Coexistence and Incremental Deployment
+     4.3.  Use of Network-Specific or Local-Use Prefix
+     4.4.  Monitoring Translator Behaviors
    5.  Security Considerations
    6.  IANA Considerations
    7.  References
@@ -287,7 +288,63 @@ Table of Contents
    based on the restriction in Section 3.1 of [RFC6052] that no longer
    applies.
 
-4.2.  Use of Network-Specific or Local-Use Prefix
+4.2.  Coexistence and Incremental Deployment
+
+   In environments where customer-side and network-side translators are
+   upgraded independently, implementations supporting the behavior
+   defined in this document can safely coexist with legacy translators.
+   To fully benefit from the proposed changes, both the CLAT and the
+   PLAT must support the updated behavior.  If a CLAT implements the new
+   behavior while the PLAT does not, the CLAT will emit translated IPv6
+   packets containing RFC 1918 addresses that the legacy PLAT will drop,
+   resulting in an end-to-end outcome effectively identical to the pre-
+   update state.  If a CLAT does not support the proposed changes,
+   communication remains restricted to legacy behavior regardless of
+   whether the PLAT has been upgraded.
+
+   Consequently, an incremental rollout is straightforward and fully
+   backward-compatible.  Once an operator enables the updated behavior
+   on the PLAT, upgraded CLAT clients can immediately benefit from it,
+   while behavior for legacy CLAT clients remains completely unchanged.
+   Furthermore, as recommended in Section 5, existing managed PLAT
+   implementations should maintain their default behavior out-of-the-box
+   and provide administrative configurability.  This ensures that the
+   migration from legacy to updated translation behavior remains
+   entirely under administrator control.
+
+   The following table summarizes the end-to-end outcomes across all
+   combinations of legacy and updated translator implementations:
+
+   +==============+================+===========+======================+
+   |CLAT          | PLAT           |Resulting  | Operational Outcome  |
+   |Implementation| Implementation |Behavior   |                      |
+   +==============+================+===========+======================+
+   |*Legacy*      | *Legacy*       |Legacy     | Baseline pre-update  |
+   |              |                |translation| behavior.            |
+   |              |                |rules      |                      |
+   |              |                |applied.   |                      |
+   +--------------+----------------+-----------+----------------------+
+   |*Legacy*      | *Updated*      |Legacy     | Fully backward-      |
+   |              |                |translation| compatible; no       |
+   |              |                |rules      | impact on legacy     |
+   |              |                |applied.   | clients.             |
+   +--------------+----------------+-----------+----------------------+
+   |*Updated*     | *Legacy*       |CLAT       | Functionally         |
+   |              |                |transmits  | unchanged from       |
+   |              |                |packets;   | legacy (traffic      |
+   |              |                |PLAT drops | fails as before).    |
+   |              |                |them.      |                      |
+   +--------------+----------------+-----------+----------------------+
+   |*Updated*     | *Updated*      |Updated    | Full functionality   |
+   |              |                |translation| and intended         |
+   |              |                |rules      | operational benefits |
+   |              |                |applied    | realized.            |
+   |              |                |end-to-end.|                      |
+   +--------------+----------------+-----------+----------------------+
+
+                                 Table 1
+
+4.3.  Use of Network-Specific or Local-Use Prefix
 
    Use of an NSP or the Local-Use prefix (64:ff9b:1::/48) [RFC8215] does
    not preclude the removal of Section 3.1 of [RFC6052] as a "MUST"
@@ -304,7 +361,7 @@ Table of Contents
    majority of cases, as large scale public DNS64 resolvers use the WKP
    to maximize compatibility.
 
-4.3.  Monitoring Translator Behaviors
+4.4.  Monitoring Translator Behaviors
 
    Given that distinct behaviors may be exposed by existing and future
    implementations, it is RECOMMENDED that managed translators support a
@@ -537,11 +594,11 @@ B.2.  Scenario B: Native IPv6 Host to Managed PLAT
 Acknowledgments
 
    The authors would like to thank Mikael Abrahamsson, Mohamed
-   Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Goetz
-   Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon,
-   Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew
-   Yourtchenko for their helpful comments and suggestions on this
-   document.
+   Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Glenn
+   Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence,
+   Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao,
+   and Andrew Yourtchenko for their helpful comments and suggestions on
+   this document.
 
 Authors' Addresses
 
