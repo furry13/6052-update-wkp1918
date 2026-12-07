@@ -131,7 +131,7 @@ networks, it is desirable to allow translators to use a single prefix
 globally reachable or non-globally reachable status.
 In particular, allowing translators to use the WKP to represent
 private IPv4 addresses (e.g., [RFC1918] and [RFC6598]) will improve
-the utility of the WKP in enterprise networks, in particular.
+the utility of the WKP in enterprise networks.
 
 This document updates {{!RFC6052}} to relax a restriction on the use of the WKP ({{update}}). {{sec-example}} provides examples to illustrate the updated behavior.
 Note that while other documents (such as {{?RFC6877}}) mention limitations on using CLAT to reach private IPv4 addresses, this document focuses solely on {{!RFC6052}}.
@@ -226,6 +226,28 @@ The statement in {{Appendix B of RFC7050}} that such addresses
 cannot be non-globally reachable was based
 on the restriction in {{Section 3.1 of RFC6052}} that no longer applies.
 
+## Coexistence and Incremental Deployment
+
+In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
+To fully benefit from the proposed changes, both the CLAT and the PLAT must support the updated behavior.
+If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
+If a CLAT does not support the proposed changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
+
+Consequently, an incremental rollout is straightforward and fully backward-compatible.
+Once an operator enables the updated behavior on the PLAT, upgraded CLAT clients can immediately benefit from it, while behavior for legacy CLAT clients remains completely unchanged.
+Furthermore, as recommended in {{security}}, existing managed PLAT implementations should maintain their default behavior out-of-the-box and provide administrative configurability.
+This ensures that the migration from legacy to updated translation behavior remains entirely under administrator control.
+
+The following table summarizes the end-to-end outcomes across all combinations of legacy and updated translator implementations:
+
+| CLAT Implementation | PLAT Implementation | Resulting Behavior | Operational Outcome |
+|---|---|---|---|
+| **Legacy** | **Legacy** | Legacy translation rules applied. | Baseline pre-update behavior. |
+| **Legacy** | **Updated** | Legacy translation rules applied. | Fully backward-compatible; no impact on legacy clients. |
+| **Updated** | **Legacy** | CLAT transmits packets; PLAT drops them. | Functionally unchanged from legacy (traffic fails as before). |
+| **Updated** | **Updated** | Updated translation rules applied end-to-end. | Full functionality and intended operational benefits realized. |
+
+
 ## Use of Network-Specific or Local-Use Prefix
 
 Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
@@ -252,7 +274,7 @@ Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or 
 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
-Forwarding of packets with destination non-globally reachable addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
+Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
 
 # Security Considerations {#security}
 
@@ -357,4 +379,4 @@ administrative policy configures it to drop such packet.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
