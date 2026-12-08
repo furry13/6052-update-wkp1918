@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T22:50:15.875719+00:00",
+  "timestamp": "2026-12-08T09:00:39.856755+00:00",
   "repo": "furry13/6052-update-wkp1918",
   "labels": [
     {
@@ -1099,6 +1099,48 @@
         }
       ],
       "reviews": []
+    },
+    {
+      "number": 18,
+      "id": "PR_kwDOQNM3Es8AAAABUqYPMw",
+      "title": "Addressing DNS and INT directorate comments",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/18",
+      "state": "MERGED",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "* Adding a section about 'old' and 'new' devices co-existence\n* Fixing some nits",
+      "createdAt": "2026-12-06T23:07:40Z",
+      "updatedAt": "2026-12-07T19:41:59Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "3d1d32bd75698349be42fb0c87346b33fe254ec8",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "dir",
+      "headRefOid": "abe79418a905a881f11c08b24d1cd84fd7d6849a",
+      "closedAt": "2026-12-07T19:41:59Z",
+      "mergedAt": "2026-12-07T19:41:59Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "63e5a02927f8ef3c13aff3513fafa32ce4d1c610"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQNM3Es8AAAABcvj2Tg",
+          "commit": {
+            "abbreviatedOid": "abe7941"
+          },
+          "author": "wkumari",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Looks good to me, no changes!\n\nThanks!",
+          "createdAt": "2026-12-07T15:15:45Z",
+          "updatedAt": "2026-12-07T15:15:45Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
