@@ -5,8 +5,8 @@
 IPv6 Operations                                                W. Kumari
 Internet-Draft                                                J. Linkova
 Updates: 6052 (if approved)                                  Google, LLC
-Intended status: Standards Track                         7 December 2026
-Expires: 10 June 2027
+Intended status: Standards Track                         9 December 2026
+Expires: 12 June 2027
 
 
   Using the Well-Known IPv6 Prefix to Represent Non-Globally Reachable
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -223,7 +223,8 @@ Table of Contents
    |  unless configured otherwise.  Because administrators may rely on
    |  dropping these packets as an implicit security policy, the
    |  translator MUST provide a configuration option to disable
-   |  translation of such packets.
+   |  translation of such packets.  All other translators MUST NOT drop
+   |  those packets unless configured otherwise.
 
 4.  Operational Considerations
 
@@ -594,11 +595,11 @@ B.2.  Scenario B: Native IPv6 Host to Managed PLAT
 Acknowledgments
 
    The authors would like to thank Mikael Abrahamsson, Mohamed
-   Boucadair, Nick Buraglio, Lorenzo Colitti, Brian Carpenter, Glenn
-   Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence,
-   Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao,
-   and Andrew Yourtchenko for their helpful comments and suggestions on
-   this document.
+   Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb
+   Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan,
+   David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma,
+   XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and
+   suggestions on this document.
 
 Authors' Addresses
 
