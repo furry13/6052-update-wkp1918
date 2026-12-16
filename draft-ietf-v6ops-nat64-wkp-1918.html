@@ -1057,7 +1057,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Kumari &amp; Linkova</td>
-<td class="center">Expires 12 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1073,12 +1073,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc6052" class="eref">6052</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-09" class="published">9 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1140,7 +1140,7 @@ translated.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1293,7 +1293,7 @@ with an NSP.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">Prohibiting the WKP from representing private IPv4 addresses <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and shared addresses <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>
 offers no substantial benefit to some IPv6-only or IPv6-mostly deployments.
 It might also complicate network design and the behavior of nodes.<a href="#section-1-9" class="pilcrow">¶</a></p>
-<p id="section-1-10">Given the recent operational experience in deploying IPv6-only and IPv6-mostly
+<p id="section-1-10">Given operational experience in deploying IPv6-only and IPv6-mostly
 networks, it is desirable to allow translators to use a single prefix
 (including the WKP) to represent IPv4 addresses regardless of their
 globally reachable or non-globally reachable status.
@@ -1329,7 +1329,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-rfc-6052-update" class="section-name selfRef">RFC 6052 Update</a>
       </h2>
 <p id="section-3-1">This document updates <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> ("Restrictions on the Use of the
-Well-Known Prefix") as follows. <a href="#security" class="auto internal xref">Section 5</a> discusses recommendations for existing implementations in more details.<a href="#section-3-1" class="pilcrow">¶</a></p>
+Well-Known Prefix") as follows. <a href="#security" class="auto internal xref">Section 5</a> discusses recommendations for existing implementations in more detail.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">OLD TEXT:<a href="#section-3-2" class="pilcrow">¶</a></p>
 <blockquote id="section-3-3">
         <p id="section-3-3.1">The Well-Known Prefix <span class="bcp14">MUST NOT</span> be used to represent non-global IPv4 addresses,
@@ -1340,16 +1340,22 @@ Well-Known Prefix and a non-global IPv4 address; they <span class="bcp14">MUST</
 <p id="section-3-4">NEW TEXT:<a href="#section-3-4" class="pilcrow">¶</a></p>
 <blockquote id="section-3-5">
         <p id="section-3-5.1">The Well-Known Prefix <span class="bcp14">MAY</span> be used by address translators to represent non-globally reachable IPv4 addresses,
-such as those listed in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>.<a href="#section-3-5.1" class="pilcrow">¶</a></p>
-<p id="section-3-5.2">Unmanaged client-side translators (CLATs) <span class="bcp14">MUST</span> translate packets in which an
+listed in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>.<a href="#section-3-5.1" class="pilcrow">¶</a></p>
+<p id="section-3-5.2">Client-side translators (CLATs) that do not provide a corresponding configuration knob,
+<span class="bcp14">MUST</span> translate packets in which an
 address is composed of the Well-Known Prefix and these non-globally reachable
-IPv4 addresses (such as those defined in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>) by default.<a href="#section-3-5.2" class="pilcrow">¶</a></p>
-<p id="section-3-5.3">Provider-side translators (PLATs) <span class="bcp14">MUST</span> translate such packets unless configured
-otherwise. Because administrators may rely on dropping these packets as an
+IPv4 addresses (defined in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>) by default.<a href="#section-3-5.2" class="pilcrow">¶</a></p>
+<p id="section-3-5.3">Provider-side translators (PLATs) <span class="bcp14">MUST</span> translate such packets
+unless the corresponding configuration option is set to disable translation
+of such packets.
+Because administrators may rely on dropping these packets as an
 implicit security policy, the translator <span class="bcp14">MUST</span> provide a configuration option
 to disable translation of such packets.
 All other translators <span class="bcp14">MUST NOT</span> drop those packets unless configured otherwise.<a href="#section-3-5.3" class="pilcrow">¶</a></p>
 </blockquote>
+<p id="section-3-6">The default value for the configuration option controlling the translation of these non-globally reachable IPv4 addresses using the WKP may vary.
+As discussed in <a href="#security" class="auto internal xref">Section 5</a>, existing PLAT implementations compliant with <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> <span class="bcp14">SHOULD NOT</span> alter their default dropping behavior, meaning they should have this translation disabled by default.
+New implementations comply with this document as long as they provide the configuration option, regardless of its default value.<a href="#section-3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="operational-considerations">
@@ -1410,9 +1416,9 @@ on the restriction in <span><a href="https://rfc-editor.org/rfc/rfc6052#section-
 <a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-coexistence-and-incremental" class="section-name selfRef">Coexistence and Incremental Deployment</a>
         </h3>
 <p id="section-4.2-1">In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
-To fully benefit from the proposed changes, both the CLAT and the PLAT must support the updated behavior.
+To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
-If a CLAT does not support the proposed changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.2-2">Consequently, an incremental rollout is straightforward and fully backward-compatible.
 Once an operator enables the updated behavior on the PLAT, upgraded CLAT clients can immediately benefit from it, while behavior for legacy CLAT clients remains completely unchanged.
 Furthermore, as recommended in <a href="#security" class="auto internal xref">Section 5</a>, existing managed PLAT implementations should maintain their default behavior out-of-the-box and provide administrative configurability.
@@ -1480,9 +1486,8 @@ This ensures that the migration from legacy to updated translation behavior rema
         </h3>
 <p id="section-4.3-1">Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span> does not preclude the removal of
-<span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
-<p id="section-4.3-2">Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use   <br>
-IPv4 address is not prohibited by <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>.
+the first paragraph of <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use IPv4 address is not prohibited by <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>.
 The changes specified in this document are not impactful to networks using NSPs or the Local-Use
 prefix as defined in <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span>.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
 <p id="section-4.3-3">As discussed in <a href="#introduction" class="auto internal xref">Section 1</a>, utilizing an NSP or
@@ -1497,8 +1502,9 @@ use the WKP to maximize compatibility.<a href="#section-4.3-3" class="pilcrow">�
 <a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-monitoring-translator-behav" class="section-name selfRef">Monitoring Translator Behaviors</a>
         </h3>
 <p id="section-4.4-1">Given that distinct behaviors may be exposed by existing and future implementations, it is <span class="bcp14">RECOMMENDED</span> that managed translators
-support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).<a href="#section-4.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.4" class="relref">Section 4.6.4</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).
+Such augmentations are out of scope for this document and will be specified separately.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using the mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.2" class="relref">Section 4.6.2</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.4-3" class="pilcrow">¶</a></p>
 <p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
@@ -1525,8 +1531,9 @@ prevalent in managed NAT64 (PLAT) environments.<a href="#section-5-1" class="pil
 served as an implicit defense against DNS rebinding attacks, in
 which an externally controlled name resolves to an AAAA record
 composed of the WKP and a non-globally reachable IPv4 address.
-DNS rebinding protections implemented in resolvers to filter private use
-A records addresses may not recognize such v4 addresses when
+DNS rebinding protections implemented in resolvers to filter
+A records  containing private-use addresses
+may not recognize such IPv4 addresses when
 embedded in AAAA records.<a href="#section-5-2" class="pilcrow">¶</a></p>
 <p id="section-5-3">Modifying the recommended behavior to allow such address compositions may, in
 the absence of explicit filtering, enable traffic flows that were previously
@@ -1656,11 +1663,10 @@ used to define authorized traffic patterns through the translator.<a href="#sect
       </h2>
 <p id="appendix-A-1">As noted in Erratum 5547 <span>[<a href="#EID5547" class="cite xref">EID5547</a>]</span>:<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <blockquote id="appendix-A-2">
-        <p id="appendix-A-2.1">IPv4 packets with private destination addresses are routinely translated to IPv4 packets with global destination addresses in NAT44.
-Similarly, an IPv6 packet with a destination address representing a private IPv4 address <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> can be translated to an IPv4 packet with a global destination address by NAT64 [RFC6146].
-If a 464XLAT CLAT cannot translate a private IPv4 address to an IPv6 address using the NAT64 /96 prefix and that IPv4 address <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>, then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle.<a href="#appendix-A-2.1" class="pilcrow">¶</a></p>
+        <p id="appendix-A-2.1">IPv4 packets with private addresses are routinely translated to IPv4 packets with global addresses in NAT44. If a 464XLAT CLAT (stateless NAT64) cannot translate a private address to an IPv6 /96 prefix with that address as an IID (or whatever it's called), then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle.<a href="#appendix-A-2.1" class="pilcrow">¶</a></p>
 </blockquote>
-<p id="appendix-A-3">Removing the restriction in <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> addresses this errata.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<p id="appendix-A-3">The erratum was rejected as those changes require the IETF consensus.
+This document removes the restriction in <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> addresses this erratum.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-example">
@@ -1706,7 +1712,7 @@ via DNS64, local synthesis, or explicit application configuration).<a href="#app
 <p id="appendix-B.2-2">The host transmits the IPv6 packet, which is routed to a PLAT.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
 <p id="appendix-B.2-3">PLAT Behavior: The PLAT applies the same configuration logic as in Scenario A.
 It translates the packet to IPv4 and forwards it to 10.1.2.3 unless local
-administrative policy configures it to drop such packet.<a href="#appendix-B.2-3" class="pilcrow">¶</a></p>
+administrative policy configures it to drop such packets.<a href="#appendix-B.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1716,7 +1722,7 @@ administrative policy configures it to drop such packet.<a href="#appendix-B.2-3
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
