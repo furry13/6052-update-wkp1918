@@ -336,11 +336,10 @@ This document has no IANA actions.
 As noted in Erratum 5547 [eid5547]:
 
 {: quote}
->IPv4 packets with private destination addresses are routinely translated to IPv4 packets with global destination addresses in NAT44.
->Similarly, an IPv6 packet with a destination address representing a private IPv4 address [RFC6052] can be translated to an IPv4 packet with a global destination address by NAT64 [RFC6146].
-If a 464XLAT CLAT cannot translate a private IPv4 address to an IPv6 address using the NAT64 /96 prefix and that IPv4 address [RFC6052], then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle.
+>IPv4 packets with private addresses are routinely translated to IPv4 packets with global addresses in NAT44. If a 464XLAT CLAT (stateless NAT64) cannot translate a private address to an IPv6 /96 prefix with that address as an IID (or whatever it's called), then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle. 
 
-Removing the restriction in {{Section 3.1 of RFC6052}} addresses this errata.
+The erratum was rejected as those changes require the IETF consensus.
+This document removes the restriction in {{Section 3.1 of RFC6052}} addresses this errata.
 
 # Example Flow {#sec-example}
 
