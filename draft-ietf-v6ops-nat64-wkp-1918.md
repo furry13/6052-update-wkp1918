@@ -261,7 +261,7 @@ The following table summarizes the end-to-end outcomes across all combinations o
 
 Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 [RFC8215] does not preclude the removal of
-{{Section 3.1 of RFC6052}} as a "MUST" level recommendation.
+the first paragraph of {{Section 3.1 of RFC6052}} as a "MUST" level recommendation.
 
 Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use	
 IPv4 address is not prohibited by [RFC6052].
@@ -278,8 +278,9 @@ use the WKP to maximize compatibility.
 
 Given that distinct behaviors may be exposed by existing and future implementations, it is RECOMMENDED that managed translators
 support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to {{?RFC8512}}).
+Such augmentations are out of scope for this document and will be specified separately.
 
-Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or using mechanism described in {{Section 4.6.4 of ?RFC8158}}) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.
+Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or using mechanism described in {{Section 4.6.2 of ?RFC8158}}) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.
 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
