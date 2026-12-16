@@ -233,9 +233,6 @@ Enterprises and other closed networks forwarding external zone queries to public
 This update also permits a DNS64 server using the Well-Known Prefix
 to synthesize AAAA records for the A records of the Well-Known Name
 ipv4only.arpa, specified by {{?RFC7050}}.
-The statement in {{Appendix B of RFC7050}} that such addresses
-cannot be non-globally reachable was based
-on the restriction in {{Section 3.1 of RFC6052}} that no longer applies.
 
 ## Coexistence and Incremental Deployment
 
