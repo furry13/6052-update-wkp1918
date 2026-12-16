@@ -159,9 +159,15 @@ Table of Contents
    duplication significantly complicates security policies,
    troubleshooting, and other operational aspects of the network.
 
-   Combining the WKP with the Local-Use prefix (64:ff9b:1::/48)
-   [RFC8215] is also not feasible as it introduces the same challenges
-   as using the WKP with an NSP.
+   [RFC8215] introduces the Local-Use prefix (64:ff9b:1::/48) for local
+   use within domains that enable IPv4/IPv6 translation mechanisms.  The
+   Local-Use prefix is similar to the WKP as it is not unique and can be
+   reused between domains.  At the same time, as Local-Use prefix is
+   different from the WKP, the restrictions on the use of the WKP
+   described in Section 3.1 of [RFC6052]} do not apply to the Local-Use
+   prefix.  However, combining the WKP with the Local-Use prefix or just
+   using the Local-Use prefix alone introduces exactly the same
+   challenges as using the WKP with an NSP or using an NSP alone.
 
    Prohibiting the WKP from representing private IPv4 addresses
    [RFC1918] and shared addresses [RFC6598] offers no substantial
@@ -382,7 +388,7 @@ Table of Contents
    augmentation to [RFC8512]).  Such augmentations are out of scope for
    this document and will be specified separately.
 
-   Moreover, operators SHOULD ensure (e.g., by enforcing explicit
+   Moreover, operators should ensure (e.g., by enforcing explicit
    configuration or using the mechanism described in Section 4.6.2 of
    [RFC8158]) that their managed translations are compliant with the
    intended policy for packets with non-globally reachable addresses.
