@@ -1287,9 +1287,10 @@ performing local IPv6 address synthesis. Consequently, if a node discovers both
 the WKP and an NSP, it will use both prefixes to represent globally reachable
 IPv4 addresses. This duplication significantly complicates security policies,
 troubleshooting, and other operational aspects of the network.<a href="#section-1-7" class="pilcrow">¶</a></p>
-<p id="section-1-8">Combining the WKP with the Local-Use prefix (64:ff9b:1::/48) <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span> is also
-not feasible as it introduces the same challenges as using the WKP
-with an NSP.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<p id="section-1-8"><span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span> introduces the Local-Use prefix (64:ff9b:1::/48) for local use within domains that enable IPv4/IPv6 translation mechanisms.
+The Local-Use prefix is similar to the WKP as it is not unique and can be reused between domains.
+At the same time, as Local-Use prefix is different from the WKP,  the restrictions on the use of the WKP described in Section 3.1 of <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>} do not apply to the Local-Use prefix.
+However, combining the WKP with the Local-Use prefix or just using the Local-Use prefix alone introduces exactly the same challenges as using the WKP with an NSP or using an NSP alone.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">Prohibiting the WKP from representing private IPv4 addresses <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and shared addresses <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>
 offers no substantial benefit to some IPv6-only or IPv6-mostly deployments.
 It might also complicate network design and the behavior of nodes.<a href="#section-1-9" class="pilcrow">¶</a></p>
@@ -1504,7 +1505,7 @@ use the WKP to maximize compatibility.<a href="#section-4.3-3" class="pilcrow">�
 <p id="section-4.4-1">Given that distinct behaviors may be exposed by existing and future implementations, it is <span class="bcp14">RECOMMENDED</span> that managed translators
 support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).
 Such augmentations are out of scope for this document and will be specified separately.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using the mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.2" class="relref">Section 4.6.2</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">Moreover, operators should ensure (e.g., by enforcing explicit configuration or using the mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.2" class="relref">Section 4.6.2</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.4-3" class="pilcrow">¶</a></p>
 <p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
