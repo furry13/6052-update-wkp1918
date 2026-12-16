@@ -168,13 +168,13 @@ Table of Contents
    benefit to some IPv6-only or IPv6-mostly deployments.  It might also
    complicate network design and the behavior of nodes.
 
-   Given the recent operational experience in deploying IPv6-only and
-   IPv6-mostly networks, it is desirable to allow translators to use a
-   single prefix (including the WKP) to represent IPv4 addresses
-   regardless of their globally reachable or non-globally reachable
-   status.  In particular, allowing translators to use the WKP to
-   represent private IPv4 addresses (e.g., [RFC1918] and [RFC6598]) will
-   improve the utility of the WKP in enterprise networks.
+   Given operational experience in deploying IPv6-only and IPv6-mostly
+   networks, it is desirable to allow translators to use a single prefix
+   (including the WKP) to represent IPv4 addresses regardless of their
+   globally reachable or non-globally reachable status.  In particular,
+   allowing translators to use the WKP to represent private IPv4
+   addresses (e.g., [RFC1918] and [RFC6598]) will improve the utility of
+   the WKP in enterprise networks.
 
    This document updates [RFC6052] to relax a restriction on the use of
    the WKP (Section 3).  Appendix B provides examples to illustrate the
@@ -198,7 +198,7 @@ Table of Contents
 
    This document updates Section 3.1 of [RFC6052] ("Restrictions on the
    Use of the Well-Known Prefix") as follows.  Section 5 discusses
-   recommendations for existing implementations in more details.
+   recommendations for existing implementations in more detail.
 
    OLD TEXT:
 
@@ -305,14 +305,14 @@ Table of Contents
    In environments where customer-side and network-side translators are
    upgraded independently, implementations supporting the behavior
    defined in this document can safely coexist with legacy translators.
-   To fully benefit from the proposed changes, both the CLAT and the
-   PLAT must support the updated behavior.  If a CLAT implements the new
-   behavior while the PLAT does not, the CLAT will emit translated IPv6
-   packets containing RFC 1918 addresses that the legacy PLAT will drop,
-   resulting in an end-to-end outcome effectively identical to the pre-
-   update state.  If a CLAT does not support the proposed changes,
-   communication remains restricted to legacy behavior regardless of
-   whether the PLAT has been upgraded.
+   To fully benefit from the changes proposed in this document, both the
+   CLAT and the PLAT must support the updated behavior.  If a CLAT
+   implements the new behavior while the PLAT does not, the CLAT will
+   emit translated IPv6 packets containing RFC 1918 addresses that the
+   legacy PLAT will drop, resulting in an end-to-end outcome effectively
+   identical to the pre-update state.  If a CLAT does not support those
+   changes, communication remains restricted to legacy behavior
+   regardless of whether the PLAT has been upgraded.
 
    Consequently, an incremental rollout is straightforward and fully
    backward-compatible.  Once an operator enables the updated behavior
@@ -363,10 +363,10 @@ Table of Contents
    [RFC6052] as a "MUST" level recommendation.
 
    Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of
-   synthesizing from a private use
-   IPv4 address is not prohibited by [RFC6052].  The changes specified
-   in this document are not impactful to networks using NSPs or the
-   Local-Use prefix as defined in [RFC8215].
+   synthesizing from a private use IPv4 address is not prohibited by
+   [RFC6052].  The changes specified in this document are not impactful
+   to networks using NSPs or the Local-Use prefix as defined in
+   [RFC8215].
 
    As discussed in Section 1, utilizing an NSP or the Local-Use prefix
    will typically prevent the use of a public DNS64 resolver in the vast
@@ -383,7 +383,7 @@ Table of Contents
    this document and will be specified separately.
 
    Moreover, operators SHOULD ensure (e.g., by enforcing explicit
-   configuration or using mechanism described in Section 4.6.2 of
+   configuration or using the mechanism described in Section 4.6.2 of
    [RFC8158]) that their managed translations are compliant with the
    intended policy for packets with non-globally reachable addresses.
 
@@ -414,9 +414,9 @@ Table of Contents
    as an implicit defense against DNS rebinding attacks, in which an
    externally controlled name resolves to an AAAA record composed of the
    WKP and a non-globally reachable IPv4 address.  DNS rebinding
-   protections implemented in resolvers to filter private use A records
-   addresses may not recognize such v4 addresses when embedded in AAAA
-   records.
+   protections implemented in resolvers to filter A records containing
+   private-use addresses may not recognize such IPv4 addresses when
+   embedded in AAAA records.
 
    Modifying the recommended behavior to allow such address compositions
    may, in the absence of explicit filtering, enable traffic flows that
@@ -539,20 +539,18 @@ Appendix A.  Erratum 5547
 
    As noted in Erratum 5547 [EID5547]:
 
-   |  IPv4 packets with private destination addresses are routinely
-   |  translated to IPv4 packets with global destination addresses in
-   |  NAT44.  Similarly, an IPv6 packet with a destination address
-   |  representing a private IPv4 address [RFC6052] can be translated to
-   |  an IPv4 packet with a global destination address by NAT64
-   |  [RFC6146].  If a 464XLAT CLAT cannot translate a private IPv4
-   |  address to an IPv6 address using the NAT64 /96 prefix and that
-   |  IPv4 address [RFC6052], then the packet may not be translated to
-   |  an IPv4 packet with a global address by the 464XLAT PLAT (stateful
-   |  NAT64).  This changes the intent of the sender, and in so doing
-   |  violates the end to end principle.
+   |  IPv4 packets with private addresses are routinely translated to
+   |  IPv4 packets with global addresses in NAT44.  If a 464XLAT CLAT
+   |  (stateless NAT64) cannot translate a private address to an IPv6
+   |  /96 prefix with that address as an IID (or whatever it's called),
+   |  then the packet may not be translated to an IPv4 packet with a
+   |  global address by the 464XLAT PLAT (stateful NAT64).  This changes
+   |  the intent of the sender, and in so doing violates the end to end
+   |  principle.
 
-   Removing the restriction in Section 3.1 of [RFC6052] addresses this
-   errata.
+   The erratum was rejected as those changes require the IETF consensus.
+   This document removes the restriction in Section 3.1 of [RFC6052]
+   addresses this erratum.
 
 Appendix B.  Example Flow
 
@@ -602,7 +600,7 @@ B.2.  Scenario B: Native IPv6 Host to Managed PLAT
    PLAT Behavior: The PLAT applies the same configuration logic as in
    Scenario A.  It translates the packet to IPv4 and forwards it to
    10.1.2.3 unless local administrative policy configures it to drop
-   such packet.
+   such packets.
 
 Acknowledgments
 
