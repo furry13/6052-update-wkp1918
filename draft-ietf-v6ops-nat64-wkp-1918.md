@@ -166,7 +166,7 @@ NEW TEXT:
 > The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses,
 >listed in [RFC1918] and [RFC6598].
 >
-> Client-side translators (CLATs) that do not provide a corresponding configuration knob,
+> Client-side translators (CLATs) that do not provide a corresponding configuration option,
 > MUST translate packets in which an
 > address is composed of the Well-Known Prefix and these non-globally reachable
 > IPv4 addresses (defined in [RFC1918] and [RFC6598]) by default.
