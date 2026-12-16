@@ -164,15 +164,23 @@ NEW TEXT:
 > The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses,
 > such as those listed in [RFC1918] and [RFC6598].
 >
-> Unmanaged client-side translators (CLATs) MUST translate packets in which an
+> Client-side translators (CLATs) that do not provide a corresponding configuration knob,
+> MUST translate packets in which an
 > address is composed of the Well-Known Prefix and these non-globally reachable
 > IPv4 addresses (such as those defined in [RFC1918] and [RFC6598]) by default.
 >
-> Provider-side translators (PLATs) MUST translate such packets unless configured
-> otherwise. Because administrators may rely on dropping these packets as an
+> Provider-side translators (PLATs) MUST translate such packets
+> unless the corresponding configuration option is set to disable translation
+> of such packets.
+> Because administrators may rely on dropping these packets as an
 > implicit security policy, the translator MUST provide a configuration option
 > to disable translation of such packets.
 > All other translators MUST NOT drop those packets unless configured otherwise.
+
+
+The default value for the configuration option controlling the translation of these non-globally reachable IPv4 addresses using the WKP may vary.
+As discussed in {{security}}, existing PLAT implementations compliant with {{RFC6052}} SHOULD NOT alter their default dropping behavior, meaning they should have this translation disabled by default.
+New implementations comply with this document as long as they provide the configuration option, regardless of its default value.
 
 # Operational Considerations
 
@@ -380,4 +388,4 @@ administrative policy configures it to drop such packet.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
