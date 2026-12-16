@@ -125,7 +125,7 @@ Prohibiting the WKP from representing private IPv4 addresses [RFC1918] and share
 offers no substantial benefit to some IPv6-only or IPv6-mostly deployments.
 It might also complicate network design and the behavior of nodes.
 
-Given the recent operational experience in deploying IPv6-only and IPv6-mostly
+Given operational experience in deploying IPv6-only and IPv6-mostly
 networks, it is desirable to allow translators to use a single prefix
 (including the WKP) to represent IPv4 addresses regardless of their
 globally reachable or non-globally reachable status.
@@ -148,7 +148,7 @@ This document reuses terms defined in {{!RFC6052}} and {{!RFC8190}}.
 # RFC 6052 Update {#update}
 
 This document updates {{Section 3.1 of !RFC6052}} ("Restrictions on the Use of the
-Well-Known Prefix") as follows. {{security}} discusses recommendations for existing implementations in more details.
+Well-Known Prefix") as follows. {{security}} discusses recommendations for existing implementations in more detail.
 
 OLD TEXT:
 
@@ -162,17 +162,25 @@ NEW TEXT:
 
 {: quote}
 > The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses,
-> such as those listed in [RFC1918] and [RFC6598].
+>listed in [RFC1918] and [RFC6598].
 >
-> Unmanaged client-side translators (CLATs) MUST translate packets in which an
+> Client-side translators (CLATs) that do not provide a corresponding configuration knob,
+> MUST translate packets in which an
 > address is composed of the Well-Known Prefix and these non-globally reachable
-> IPv4 addresses (such as those defined in [RFC1918] and [RFC6598]) by default.
+> IPv4 addresses (defined in [RFC1918] and [RFC6598]) by default.
 >
-> Provider-side translators (PLATs) MUST translate such packets unless configured
-> otherwise. Because administrators may rely on dropping these packets as an
+> Provider-side translators (PLATs) MUST translate such packets
+> unless the corresponding configuration option is set to disable translation
+> of such packets.
+> Because administrators may rely on dropping these packets as an
 > implicit security policy, the translator MUST provide a configuration option
 > to disable translation of such packets.
 > All other translators MUST NOT drop those packets unless configured otherwise.
+
+
+The default value for the configuration option controlling the translation of these non-globally reachable IPv4 addresses using the WKP may vary.
+As discussed in {{security}}, existing PLAT implementations compliant with {{RFC6052}} SHOULD NOT alter their default dropping behavior, meaning they should have this translation disabled by default.
+New implementations comply with this document as long as they provide the configuration option, regardless of its default value.
 
 # Operational Considerations
 
@@ -230,9 +238,9 @@ on the restriction in {{Section 3.1 of RFC6052}} that no longer applies.
 ## Coexistence and Incremental Deployment
 
 In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
-To fully benefit from the proposed changes, both the CLAT and the PLAT must support the updated behavior.
+To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
-If a CLAT does not support the proposed changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
+If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
 
 Consequently, an incremental rollout is straightforward and fully backward-compatible.
 Once an operator enables the updated behavior on the PLAT, upgraded CLAT clients can immediately benefit from it, while behavior for legacy CLAT clients remains completely unchanged.
@@ -253,10 +261,9 @@ The following table summarizes the end-to-end outcomes across all combinations o
 
 Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 [RFC8215] does not preclude the removal of
-{{Section 3.1 of RFC6052}} as a "MUST" level recommendation.
+the first paragraph of {{Section 3.1 of RFC6052}} as a "MUST" level recommendation.
 
-Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use	
-IPv4 address is not prohibited by [RFC6052].
+Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use IPv4 address is not prohibited by [RFC6052].
 The changes specified in this document are not impactful to networks using NSPs or the Local-Use
 prefix as defined in [RFC8215].
 
@@ -270,8 +277,9 @@ use the WKP to maximize compatibility.
 
 Given that distinct behaviors may be exposed by existing and future implementations, it is RECOMMENDED that managed translators
 support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to {{?RFC8512}}).
+Such augmentations are out of scope for this document and will be specified separately.
 
-Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or using mechanism described in {{Section 4.6.4 of ?RFC8158}}) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.
+Moreover, operators SHOULD ensure (e.g., by enforcing explicit configuration or using the mechanism described in {{Section 4.6.2 of ?RFC8158}}) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.
 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
@@ -295,8 +303,9 @@ For example, a translator's default dropping behavior may have
 served as an implicit defense against DNS rebinding attacks, in
 which an externally controlled name resolves to an AAAA record
 composed of the WKP and a non-globally reachable IPv4 address.
-DNS rebinding protections implemented in resolvers to filter private use
-A records addresses may not recognize such v4 addresses when
+DNS rebinding protections implemented in resolvers to filter
+A records  containing private-use addresses
+may not recognize such IPv4 addresses when
 embedded in AAAA records.
 
 Modifying the recommended behavior to allow such address compositions may, in
@@ -327,11 +336,10 @@ This document has no IANA actions.
 As noted in Erratum 5547 [eid5547]:
 
 {: quote}
->IPv4 packets with private destination addresses are routinely translated to IPv4 packets with global destination addresses in NAT44.
->Similarly, an IPv6 packet with a destination address representing a private IPv4 address [RFC6052] can be translated to an IPv4 packet with a global destination address by NAT64 [RFC6146].
-If a 464XLAT CLAT cannot translate a private IPv4 address to an IPv6 address using the NAT64 /96 prefix and that IPv4 address [RFC6052], then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle.
+>IPv4 packets with private addresses are routinely translated to IPv4 packets with global addresses in NAT44. If a 464XLAT CLAT (stateless NAT64) cannot translate a private address to an IPv6 /96 prefix with that address as an IID (or whatever it's called), then the packet may not be translated to an IPv4 packet with a global address by the 464XLAT PLAT (stateful NAT64). This changes the intent of the sender, and in so doing violates the end to end principle.
 
-Removing the restriction in {{Section 3.1 of RFC6052}} addresses this errata.
+The erratum was rejected as those changes require the IETF consensus.
+This document removes the restriction in {{Section 3.1 of RFC6052}} addresses this erratum.
 
 # Example Flow {#sec-example}
 
@@ -375,9 +383,9 @@ The host transmits the IPv6 packet, which is routed to a PLAT.
 
 PLAT Behavior: The PLAT applies the same configuration logic as in Scenario A.
 It translates the packet to IPv4 and forwards it to 10.1.2.3 unless local
-administrative policy configures it to drop such packet.
+administrative policy configures it to drop such packets.
 
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
