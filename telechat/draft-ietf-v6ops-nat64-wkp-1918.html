@@ -1486,7 +1486,7 @@ This ensures that the migration from legacy to updated translation behavior rema
         </h3>
 <p id="section-4.3-1">Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 <span>[<a href="#RFC8215" class="cite xref">RFC8215</a>]</span> does not preclude the removal of
-<span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+the first paragraph of <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> as a "<span class="bcp14">MUST</span>" level recommendation.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.3-2">Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use   <br>
 IPv4 address is not prohibited by <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>.
 The changes specified in this document are not impactful to networks using NSPs or the Local-Use
@@ -1503,8 +1503,9 @@ use the WKP to maximize compatibility.<a href="#section-4.3-3" class="pilcrow">�
 <a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-monitoring-translator-behav" class="section-name selfRef">Monitoring Translator Behaviors</a>
         </h3>
 <p id="section-4.4-1">Given that distinct behaviors may be exposed by existing and future implementations, it is <span class="bcp14">RECOMMENDED</span> that managed translators
-support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).<a href="#section-4.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.4" class="relref">Section 4.6.4</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>).
+Such augmentations are out of scope for this document and will be specified separately.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">Moreover, operators <span class="bcp14">SHOULD</span> ensure (e.g., by enforcing explicit configuration or using mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.2" class="relref">Section 4.6.2</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.4-3" class="pilcrow">¶</a></p>
 <p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
