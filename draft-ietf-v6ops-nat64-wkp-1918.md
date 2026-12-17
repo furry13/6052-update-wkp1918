@@ -38,6 +38,11 @@ author:
 normative:
   RFC6052:
   RFC8190:
+  IANA-IPv4-Special:
+    title: "IPv4 Special-Purpose Address Space"
+    target: https://www.iana.org/assignments/iana-ipv4-special-registry
+    author:
+      org: IANA  
 
 informative:
   RFC1918:
@@ -61,7 +66,7 @@ informative:
 
 This document modifies the deployment guidance provided in Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
 that IPv4/IPv6 Translators must not use the Well-Known Prefix 64:ff9b::/96
-to represent non-globally reachable IPv4 addresses, definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries) and RFC 8190 (Updates to the Special-Purpose IP Address Registries).
+to represent non-globally reachable IPv4 addresses, defined in the IANA "IPv4 Special-Purpose Address Space" registry.
 This change enables IPv6-only nodes to reach IPv4-only services with non-globally reachable addresses
 by leveraging the Well-Known Prefix.
 
@@ -142,10 +147,11 @@ Note that while other documents (such as {{?RFC6877}}) mention limitations on us
 ## Terminology
 
 This document reuses terms defined in {{!RFC6052}} and {{!RFC8190}}.
+
 Additionally it uses the following terms, loosely based {{RFC6877}}:
 
-* CLAT: a customer-side translator that complies with {{!RFC6145}}. CLAT behaviour is specified in {{?I-D.ietf-v6ops-claton}}.
-* PLAT: PLAT is provider-side translator that complies with {{?I-D.ietf-v6ops-rfc6146-bis}}. It translates global IPv6 addresses to IPv4 addresses, and vice versa.
+* CLAT: a customer-side translator that complies with {{!RFC7915}}. CLAT behaviour is further specified in {{?I-D.ietf-v6ops-claton}}.
+* PLAT: PLAT is provider-side translator that complies with {{?I-D.ietf-v6ops-rfc6146-bis}}. It translates IPv6 addresses to IPv4 addresses, and vice versa.
 
 
 # RFC 6052 Update {#update}
@@ -165,7 +171,7 @@ NEW TEXT:
 
 {: quote}
 > The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses
->(ones listed in the IANA IPv4 Special-Purpose Address Space Registry {{RFC6890}} with the 'Globally Reachable' value {{RFC8190}} set to 'false').
+>(ones listed in the IANA "IPv4 Special-Purpose Address Space" registry {{IANA-IPv4-Special}} with the 'Globally Reachable' value {{RFC8190}} set to 'false').
 >
 > Client-side translators (CLATs) that do not provide a corresponding configuration option,
 > MUST translate packets in which an
@@ -236,7 +242,7 @@ ipv4only.arpa, specified by {{?RFC7050}}.
 
 ## Coexistence and Incremental Deployment
 
-In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators (onces which follow recommendations in Section 3.1 of {{RFC6052}}}).
+In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators (i.e., translators which follow recommendations in {{Section 3.1 of RFC6052}}}).
 To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
 If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
@@ -276,14 +282,14 @@ use the WKP to maximize compatibility.
 
 Given that distinct behaviors may be exposed by existing and future implementations, it is RECOMMENDED that managed translators
 support a mechanism to expose their default value for handling non-globally reachable addresses (e.g., as a managed object such as a YANG augmentation to {{?RFC8512}}).
-Such augmentations are out of scope for this document and will be specified separately.
+Such augmentations are out of scope for this document.
 
 Moreover, operators should ensure (e.g., by enforcing explicit configuration or using the mechanism described in {{Section 4.6.2 of ?RFC8158}}) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.
 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
 Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
-In particular, operators utilizing the WKP to translate non-globally reachable IPv4 address need to ensure that:
+In particular, operators utilizing the WKP to translate non-globally reachable IPv4 addresses need to ensure that:
 
 * IPv4 packets with non-globally reachable addresses are not leaked outside of the domain;
 * IPv6 packets with the destination addresses from the WKP range are routed to the translators and are not leaked outside of the domain.
