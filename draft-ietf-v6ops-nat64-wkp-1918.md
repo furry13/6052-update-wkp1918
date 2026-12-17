@@ -176,11 +176,10 @@ NEW TEXT:
 > IPv4 addresses (defined in [RFC1918] and [RFC6598]) by default.
 >
 > Provider-side translators (PLATs) MUST translate such packets
-> unless the corresponding configuration option is set to disable translation
-> of such packets.
+> unless the corresponding configuration option is set to drop such packets.
 > Because administrators may rely on dropping these packets as an
 > implicit security policy, the translator MUST provide a configuration option
-> to disable translation of such packets.
+> to disable translation of such packets and drop them.
 > All other translators MUST NOT drop those packets unless configured otherwise.
 
 
