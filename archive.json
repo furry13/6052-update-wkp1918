@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T12:03:03.818653+00:00",
+  "timestamp": "2026-12-17T03:54:42.201871+00:00",
   "repo": "furry13/6052-update-wkp1918",
   "labels": [
     {
@@ -1183,6 +1183,171 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 20,
+      "id": "PR_kwDOQNM3Es8AAAABXSvZDw",
+      "title": "Telechat",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/20",
+      "state": "MERGED",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "(I'm going to merge, as Telechat is tomorrow - let me know if you do not agree with any of those changes)",
+      "createdAt": "2026-12-16T04:49:11Z",
+      "updatedAt": "2026-12-16T22:52:44Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "72cfee3a49b205aea46f7cd1424eec497849623f",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "telechat",
+      "headRefOid": "84b652e537f877ca9656ef48f2150663bff5bf94",
+      "closedAt": "2026-12-16T04:52:35Z",
+      "mergedAt": "2026-12-16T04:52:35Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "8477540b7e3d0a8709a62b5b54f612b9195e6fc3"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQNM3Es8AAAABe3Flkw",
+          "commit": {
+            "abbreviatedOid": "84b652e"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-16T06:34:22Z",
+          "updatedAt": "2026-12-16T06:36:16Z",
+          "comments": [
+            {
+              "originalPosition": 23,
+              "body": "Please revert this one. \n\nThe text should be future proof and allows to cover any block that is non-globally reachable, not only these two. ",
+              "createdAt": "2026-12-16T06:34:22Z",
+              "updatedAt": "2026-12-16T06:36:16Z"
+            },
+            {
+              "originalPosition": 26,
+              "body": "```suggestion\n> Client-side translators (CLATs) that do not provide a corresponding configuration interface,\n```",
+              "createdAt": "2026-12-16T06:34:33Z",
+              "updatedAt": "2026-12-16T06:36:16Z"
+            },
+            {
+              "originalPosition": 30,
+              "body": "Please revert this change as well.",
+              "createdAt": "2026-12-16T06:34:56Z",
+              "updatedAt": "2026-12-16T06:36:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQNM3Es8AAAABfGN60g",
+          "commit": {
+            "abbreviatedOid": "84b652e"
+          },
+          "author": "furry13",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-16T22:52:44Z",
+          "updatedAt": "2026-12-16T22:52:44Z",
+          "comments": [
+            {
+              "originalPosition": 23,
+              "body": "I'm not actually sure it should:\r\n\r\n1. Our intention (driven by an operational problem and deployment scenario) is to allow RFC1918/RFC6598 addresses, not addresses like 0.0.0.0/32, 169.254.0.0/16 or 240.0.0.0/4. While translating those is probably harmless, it's also meaningless and doesn't bring any benefit.\r\n2. I do not believe that any new private IPv4 address space is going to be allocated, so future proof here is not a very strong argument.\r\n\r\nI'll bring it to the list, as Mahesh put it as a DISCUSS and I see pros and cons for both approaches.",
+              "createdAt": "2026-12-16T22:52:44Z",
+              "updatedAt": "2026-12-16T22:52:44Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "id": "PR_kwDOQNM3Es8AAAABXTBFhQ",
+      "title": "Eric's comments",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/21",
+      "state": "MERGED",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-16T05:14:01Z",
+      "updatedAt": "2026-12-16T05:14:40Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "8477540b7e3d0a8709a62b5b54f612b9195e6fc3",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "telechat",
+      "headRefOid": "fb734541eab40f0aa37f5143208dabe7544b5c57",
+      "closedAt": "2026-12-16T05:14:40Z",
+      "mergedAt": "2026-12-16T05:14:40Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "8af6843a03ab87e65b6e23bbf4b3200c527730e1"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 22,
+      "id": "PR_kwDOQNM3Es8AAAABXjlUrA",
+      "title": "s/knob/option/",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/22",
+      "state": "MERGED",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-16T22:53:53Z",
+      "updatedAt": "2026-12-17T00:27:44Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "8af6843a03ab87e65b6e23bbf4b3200c527730e1",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "telechat",
+      "headRefOid": "ae65cd4155e8304446776a349d265382ab9df3b2",
+      "closedAt": "2026-12-17T00:27:44Z",
+      "mergedAt": "2026-12-17T00:27:44Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "3fbe350431df10a1974715685171d8b3ccbfee1f"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 23,
+      "id": "PR_kwDOQNM3Es8AAAABXljnxw",
+      "title": "Ketan's Telechat comments",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/23",
+      "state": "MERGED",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-17T01:43:48Z",
+      "updatedAt": "2026-12-17T02:06:54Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "3fbe350431df10a1974715685171d8b3ccbfee1f",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "telechat",
+      "headRefOid": "5f1e5ed887a7db29764dccaa4de26fe11cd428da",
+      "closedAt": "2026-12-17T02:06:53Z",
+      "mergedAt": "2026-12-17T02:06:53Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "a6ab5bd3341b26af2b94ca18ab52f40abd018c57"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
