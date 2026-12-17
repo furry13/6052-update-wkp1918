@@ -5,8 +5,8 @@
 IPv6 Operations                                                W. Kumari
 Internet-Draft                                                J. Linkova
 Updates: 6052 (if approved)                                  Google, LLC
-Intended status: Standards Track                        16 December 2026
-Expires: 19 June 2027
+Intended status: Standards Track                        17 December 2026
+Expires: 20 June 2027
 
 
   Using the Well-Known IPv6 Prefix to Represent Non-Globally Reachable
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -221,9 +221,9 @@ Table of Contents
    |  [RFC1918] and [RFC6598].
    |  
    |  Client-side translators (CLATs) that do not provide a
-   |  corresponding configuration knob, MUST translate packets in which
-   |  an address is composed of the Well-Known Prefix and these non-
-   |  globally reachable IPv4 addresses (defined in [RFC1918] and
+   |  corresponding configuration option, MUST translate packets in
+   |  which an address is composed of the Well-Known Prefix and these
+   |  non-globally reachable IPv4 addresses (defined in [RFC1918] and
    |  [RFC6598]) by default.
    |  
    |  Provider-side translators (PLATs) MUST translate such packets
@@ -301,10 +301,7 @@ Table of Contents
 
    This update also permits a DNS64 server using the Well-Known Prefix
    to synthesize AAAA records for the A records of the Well-Known Name
-   ipv4only.arpa, specified by [RFC7050].  The statement in Appendix B
-   of [RFC7050] that such addresses cannot be non-globally reachable was
-   based on the restriction in Section 3.1 of [RFC6052] that no longer
-   applies.
+   ipv4only.arpa, specified by [RFC7050].
 
 4.2.  Coexistence and Incremental Deployment
 
@@ -366,7 +363,7 @@ Table of Contents
 
    Use of an NSP or the Local-Use prefix (64:ff9b:1::/48) [RFC8215] does
    not preclude the removal of the first paragraph of Section 3.1 of
-   [RFC6052] as a "MUST" level recommendation.
+   [RFC6052] as a "MUST" level requirement.
 
    Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of
    synthesizing from a private use IPv4 address is not prohibited by
@@ -439,7 +436,13 @@ Table of Contents
    verification logic of a translator to enforce security boundaries.
    Instead, explicit policies such as Access Control Lists (ACLs),
    firewall policies, or NAT filtering rules must be used to define
-   authorized traffic patterns through the translator.
+   authorized traffic patterns through the translator.  NAT64
+   translation can obscure the actual source address of a network flow.
+   Consequently, enforcing access or filtering policies for IPv4
+   destinations may require deploying distinct translation targets,
+   duplicating existing policies for the WKP-equivalents of the targeted
+   addresses, or embedding these policies directly within the NAT64
+   translation rules.
 
 6.  IANA Considerations
 
@@ -610,9 +613,9 @@ B.2.  Scenario B: Native IPv6 Host to Managed PLAT
 
 Acknowledgments
 
-   The authors would like to thank Mikael Abrahamsson, Mohamed
-   Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb
-   Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh
+   The authors would like to thank Mikael Abrahamsson, Mike Bishop,
+   Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti,
+   Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh
    Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick
    Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew
    Yourtchenko for their helpful comments and suggestions on this
