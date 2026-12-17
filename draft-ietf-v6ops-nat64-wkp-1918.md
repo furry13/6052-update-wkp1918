@@ -145,7 +145,7 @@ Note that while other documents (such as {{?RFC6877}}) mention limitations on us
 ## Terminology
 
 This document reuses terms defined in {{!RFC6052}} and {{!RFC8190}}.
-Additionally it uses the following terms, loosely based {{!RFC6877}}:
+Additionally it uses the following terms, loosely based {{RFC6877}}:
 
 * CLAT: a customer-side translator that complies with {{!RFC6145}}. CLAT behaviour is specified in {{?I-D.ietf-v6ops-claton}}.
 * PLAT: PLAT is provider-side translator that complies with {{?I-D.ietf-v6ops-rfc6146-bis}}. It translates global IPv6 addresses to IPv4 addresses, and vice versa.
