@@ -42,7 +42,7 @@ normative:
     title: "IPv4 Special-Purpose Address Space"
     target: https://www.iana.org/assignments/iana-ipv4-special-registry
     author:
-      org: IANA  
+      org: IANA
 
 informative:
   RFC1918:
