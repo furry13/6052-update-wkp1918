@@ -239,7 +239,7 @@ ipv4only.arpa, specified by {{?RFC7050}}.
 
 ## Coexistence and Incremental Deployment
 
-In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
+In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators (onces which follow recommendations in Section 3.1 of {{RFC6052}}}).
 To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
 If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
