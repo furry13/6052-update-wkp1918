@@ -260,7 +260,7 @@ The following table summarizes the end-to-end outcomes across all combinations o
 
 Use of an NSP or the Local-Use prefix (64:ff9b:1::/48)
 [RFC8215] does not preclude the removal of
-the first paragraph of {{Section 3.1 of RFC6052}} as a "MUST" level recommendation.
+the first paragraph of {{Section 3.1 of RFC6052}} as a "MUST" level requirement.
 
 Whether a network employs an NSP or 64:ff9b:1::/48, the behavior of synthesizing from a private use IPv4 address is not prohibited by [RFC6052].
 The changes specified in this document are not impactful to networks using NSPs or the Local-Use
@@ -322,6 +322,7 @@ Furthermore, administrators should not rely on the internal verification logic
 of a translator to enforce security boundaries. Instead, explicit policies
 such as Access Control Lists (ACLs), firewall policies, or NAT filtering rules must be
 used to define authorized traffic patterns through the translator.
+NAT64 translation can obscure the actual source address of a network flow. Consequently, enforcing access or filtering policies for IPv4 destinations may require deploying distinct translation targets, duplicating existing policies for the WKP-equivalents of the targeted addresses, or embedding these policies directly within the NAT64 translation rules.
 
 # IANA Considerations
 
@@ -387,4 +388,4 @@ administrative policy configures it to drop such packets.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
