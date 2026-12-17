@@ -10,14 +10,11 @@
 <meta content="
        This document modifies the deployment guidance provided in Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
 that IPv4/IPv6 Translators must not use the Well-Known Prefix 64:ff9b::/96
-to represent non-globally reachable IPv4 addresses, such as those defined
-in RFC 1918 (Address Allocation for Private Internets) or listed in Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries).
-This change enables IPv6-only nodes to reach IPv4-only services
-with specific non-globally reachable addresses
+to represent non-globally reachable IPv4 addresses, definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries) and RFC 8190 (Updates to the Special-Purpose IP Address Registries).
+This change enables IPv6-only nodes to reach IPv4-only services with non-globally reachable addresses
 by leveraging the Well-Known Prefix. 
        This document updates RFC 6052 to allow packets in which an address is composed of the
-Well-Known Prefix and specific non-globally reachable IPv4 addresses to be
-translated. 
+Well-Known Prefix and non-globally reachable IPv4 addresses to be translated. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="ipv6" name="keyword">
@@ -1097,14 +1094,11 @@ svg {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document modifies the deployment guidance provided in Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
 that IPv4/IPv6 Translators must not use the Well-Known Prefix 64:ff9b::/96
-to represent non-globally reachable IPv4 addresses, such as those defined
-in RFC 1918 (Address Allocation for Private Internets) or listed in Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries).
-This change enables IPv6-only nodes to reach IPv4-only services
-with specific non-globally reachable addresses
+to represent non-globally reachable IPv4 addresses, definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries) and RFC 8190 (Updates to the Special-Purpose IP Address Registries).
+This change enables IPv6-only nodes to reach IPv4-only services with non-globally reachable addresses
 by leveraging the Well-Known Prefix.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">This document updates RFC 6052 to allow packets in which an address is composed of the
-Well-Known Prefix and specific non-globally reachable IPv4 addresses to be
-translated.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+Well-Known Prefix and non-globally reachable IPv4 addresses to be translated.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1319,7 +1313,16 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <h3 id="name-terminology">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
         </h3>
-<p id="section-2.1-1">This document reuses terms defined in <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> and <span>[<a href="#RFC8190" class="cite xref">RFC8190</a>]</span>.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">This document reuses terms defined in <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> and <span>[<a href="#RFC8190" class="cite xref">RFC8190</a>]</span>.
+Additionally it uses the following terms, loosely based <span>[<a href="#RFC6877" class="cite xref">RFC6877</a>]</span>:<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2.1-2.1">
+            <p id="section-2.1-2.1.1">CLAT: a customer-side translator that complies with <span>[<a href="#RFC6145" class="cite xref">RFC6145</a>]</span>. CLAT behaviour is specified in <span>[<a href="#I-D.ietf-v6ops-claton" class="cite xref">I-D.ietf-v6ops-claton</a>]</span>.<a href="#section-2.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.1-2.2">
+            <p id="section-2.1-2.2.1">PLAT: PLAT is provider-side translator that complies with <span>[<a href="#I-D.ietf-v6ops-rfc6146-bis" class="cite xref">I-D.ietf-v6ops-rfc6146-bis</a>]</span>. It translates global IPv6 addresses to IPv4 addresses, and vice versa.<a href="#section-2.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 </section>
@@ -1329,7 +1332,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-rfc-6052-update">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-rfc-6052-update" class="section-name selfRef">RFC 6052 Update</a>
       </h2>
-<p id="section-3-1">This document updates <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> ("Restrictions on the Use of the
+<p id="section-3-1">This document updates the first paragraph of <span><a href="https://rfc-editor.org/rfc/rfc6052#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> ("Restrictions on the Use of the
 Well-Known Prefix") as follows. <a href="#security" class="auto internal xref">Section 5</a> discusses recommendations for existing implementations in more detail.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">OLD TEXT:<a href="#section-3-2" class="pilcrow">¶</a></p>
 <blockquote id="section-3-3">
@@ -1340,18 +1343,17 @@ Well-Known Prefix and a non-global IPv4 address; they <span class="bcp14">MUST</
 </blockquote>
 <p id="section-3-4">NEW TEXT:<a href="#section-3-4" class="pilcrow">¶</a></p>
 <blockquote id="section-3-5">
-        <p id="section-3-5.1">The Well-Known Prefix <span class="bcp14">MAY</span> be used by address translators to represent non-globally reachable IPv4 addresses,
-listed in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>.<a href="#section-3-5.1" class="pilcrow">¶</a></p>
+        <p id="section-3-5.1">The Well-Known Prefix <span class="bcp14">MAY</span> be used by address translators to represent non-globally reachable IPv4 addresses
+(ones listed in the IANA IPv4 Special-Purpose Address Space Registry <span>[<a href="#RFC6890" class="cite xref">RFC6890</a>]</span> with the 'Globally Reachable' value <span>[<a href="#RFC8190" class="cite xref">RFC8190</a>]</span> set to 'false').<a href="#section-3-5.1" class="pilcrow">¶</a></p>
 <p id="section-3-5.2">Client-side translators (CLATs) that do not provide a corresponding configuration option,
 <span class="bcp14">MUST</span> translate packets in which an
 address is composed of the Well-Known Prefix and these non-globally reachable
-IPv4 addresses (defined in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>) by default.<a href="#section-3-5.2" class="pilcrow">¶</a></p>
+IPv4 addresses by default.<a href="#section-3-5.2" class="pilcrow">¶</a></p>
 <p id="section-3-5.3">Provider-side translators (PLATs) <span class="bcp14">MUST</span> translate such packets
-unless the corresponding configuration option is set to disable translation
-of such packets.
+unless the corresponding configuration option is set to drop such packets.
 Because administrators may rely on dropping these packets as an
 implicit security policy, the translator <span class="bcp14">MUST</span> provide a configuration option
-to disable translation of such packets.
+to disable translation of such packets and drop them.
 All other translators <span class="bcp14">MUST NOT</span> drop those packets unless configured otherwise.<a href="#section-3-5.3" class="pilcrow">¶</a></p>
 </blockquote>
 <p id="section-3-6">The default value for the configuration option controlling the translation of these non-globally reachable IPv4 addresses using the WKP may vary.
@@ -1413,7 +1415,7 @@ ipv4only.arpa, specified by <span>[<a href="#RFC7050" class="cite xref">RFC7050<
         <h3 id="name-coexistence-and-incremental">
 <a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-coexistence-and-incremental" class="section-name selfRef">Coexistence and Incremental Deployment</a>
         </h3>
-<p id="section-4.2-1">In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
+<p id="section-4.2-1">In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators (onces which follow recommendations in Section 3.1 of <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>}).
 To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
 If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
@@ -1504,7 +1506,16 @@ support a mechanism to expose their default value for handling non-globally reac
 Such augmentations are out of scope for this document and will be specified separately.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
 <p id="section-4.4-2">Moreover, operators should ensure (e.g., by enforcing explicit configuration or using the mechanism described in <span><a href="https://rfc-editor.org/rfc/rfc8158#section-4.6.2" class="relref">Section 4.6.2</a> of [<a href="#RFC8158" class="cite xref">RFC8158</a>]</span>) that their managed translations are compliant with the intended policy for packets with non-globally reachable addresses.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).<a href="#section-4.4-3" class="pilcrow">¶</a></p>
-<p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
+In particular, operators utilizing the WKP to translate non-globally reachable IPv4 address need to ensure that:<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4.4-5.1">
+            <p id="section-4.4-5.1.1">IPv4 packets with non-globally reachable addresses are not leaked outside of the domain;<a href="#section-4.4-5.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-4.4-5.2">
+            <p id="section-4.4-5.2.1">IPv6 packets with the destination addresses from the WKP range are routed to the translators and are not leaked outside of the domain.<a href="#section-4.4-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 </section>
@@ -1577,6 +1588,10 @@ NAT64 translation can obscure the actual source address of a network flow. Conse
         <dd>
 <span class="refAuthor">Bao, C.</span>, <span class="refAuthor">Huitema, C.</span>, <span class="refAuthor">Bagnulo, M.</span>, <span class="refAuthor">Boucadair, M.</span>, and <span class="refAuthor">X. Li</span>, <span class="refTitle">"IPv6 Addressing of IPv4/IPv6 Translators"</span>, <span class="seriesInfo">RFC 6052</span>, <span class="seriesInfo">DOI 10.17487/RFC6052</span>, <time datetime="2010-10" class="refDate">October 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6052">https://www.rfc-editor.org/rfc/rfc6052</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC6145">[RFC6145]</dt>
+        <dd>
+<span class="refAuthor">Li, X.</span>, <span class="refAuthor">Bao, C.</span>, and <span class="refAuthor">F. Baker</span>, <span class="refTitle">"IP/ICMP Translation Algorithm"</span>, <span class="seriesInfo">RFC 6145</span>, <span class="seriesInfo">DOI 10.17487/RFC6145</span>, <time datetime="2011-04" class="refDate">April 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6145">https://www.rfc-editor.org/rfc/rfc6145</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
@@ -1597,6 +1612,10 @@ NAT64 translation can obscure the actual source address of a network flow. Conse
 <dt id="EID5547">[EID5547]</dt>
         <dd>
 <span class="refTitle">"Errata ID 5547: NAT64 Well-Known Prefix SHOULD NOT be used for Private Use IPv4 Addresses"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.rfc-editor.org/errata/eid5547">https://www.rfc-editor.org/errata/eid5547</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-v6ops-claton">[I-D.ietf-v6ops-claton]</dt>
+        <dd>
+<span class="refAuthor">Colitti, L.</span>, <span class="refAuthor">Linkova, J.</span>, and <span class="refAuthor">T. Jensen</span>, <span class="refTitle">"464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-claton-16</span>, <time datetime="2026-03-05" class="refDate">5 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-claton-16">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-claton-16</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-v6ops-rfc6146-bis">[I-D.ietf-v6ops-rfc6146-bis]</dt>
         <dd>
@@ -1721,7 +1740,7 @@ administrative policy configures it to drop such packets.<a href="#appendix-B.2-
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, Ketan Talaulikar, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">

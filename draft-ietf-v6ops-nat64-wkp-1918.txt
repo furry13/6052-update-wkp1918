@@ -18,16 +18,16 @@ Abstract
    This document modifies the deployment guidance provided in
    Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
    that IPv4/IPv6 Translators must not use the Well-Known Prefix
-   64:ff9b::/96 to represent non-globally reachable IPv4 addresses, such
-   as those defined in RFC 1918 (Address Allocation for Private
-   Internets) or listed in Section 2.2.2 of RFC 6890 (Special-Purpose IP
-   Address Registries).  This change enables IPv6-only nodes to reach
-   IPv4-only services with specific non-globally reachable addresses by
-   leveraging the Well-Known Prefix.
+   64:ff9b::/96 to represent non-globally reachable IPv4 addresses,
+   definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address
+   Registries) and RFC 8190 (Updates to the Special-Purpose IP Address
+   Registries).  This change enables IPv6-only nodes to reach IPv4-only
+   services with non-globally reachable addresses by leveraging the
+   Well-Known Prefix.
 
    This document updates RFC 6052 to allow packets in which an address
-   is composed of the Well-Known Prefix and specific non-globally
-   reachable IPv4 addresses to be translated.
+   is composed of the Well-Known Prefix and non-globally reachable IPv4
+   addresses to be translated.
 
 About This Document
 
@@ -199,12 +199,21 @@ Table of Contents
 2.1.  Terminology
 
    This document reuses terms defined in [RFC6052] and [RFC8190].
+   Additionally it uses the following terms, loosely based [RFC6877]:
+
+   *  CLAT: a customer-side translator that complies with [RFC6145].
+      CLAT behaviour is specified in [I-D.ietf-v6ops-claton].
+
+   *  PLAT: PLAT is provider-side translator that complies with
+      [I-D.ietf-v6ops-rfc6146-bis].  It translates global IPv6 addresses
+      to IPv4 addresses, and vice versa.
 
 3.  RFC 6052 Update
 
-   This document updates Section 3.1 of [RFC6052] ("Restrictions on the
-   Use of the Well-Known Prefix") as follows.  Section 5 discusses
-   recommendations for existing implementations in more detail.
+   This document updates the first paragraph of Section 3.1 of [RFC6052]
+   ("Restrictions on the Use of the Well-Known Prefix") as follows.
+   Section 5 discusses recommendations for existing implementations in
+   more detail.
 
    OLD TEXT:
 
@@ -217,22 +226,22 @@ Table of Contents
    NEW TEXT:
 
    |  The Well-Known Prefix MAY be used by address translators to
-   |  represent non-globally reachable IPv4 addresses, listed in
-   |  [RFC1918] and [RFC6598].
+   |  represent non-globally reachable IPv4 addresses (ones listed in
+   |  the IANA IPv4 Special-Purpose Address Space Registry [RFC6890]
+   |  with the 'Globally Reachable' value [RFC8190] set to 'false').
    |  
    |  Client-side translators (CLATs) that do not provide a
    |  corresponding configuration option, MUST translate packets in
    |  which an address is composed of the Well-Known Prefix and these
-   |  non-globally reachable IPv4 addresses (defined in [RFC1918] and
-   |  [RFC6598]) by default.
+   |  non-globally reachable IPv4 addresses by default.
    |  
    |  Provider-side translators (PLATs) MUST translate such packets
-   |  unless the corresponding configuration option is set to disable
-   |  translation of such packets.  Because administrators may rely on
-   |  dropping these packets as an implicit security policy, the
-   |  translator MUST provide a configuration option to disable
-   |  translation of such packets.  All other translators MUST NOT drop
-   |  those packets unless configured otherwise.
+   |  unless the corresponding configuration option is set to drop such
+   |  packets.  Because administrators may rely on dropping these
+   |  packets as an implicit security policy, the translator MUST
+   |  provide a configuration option to disable translation of such
+   |  packets and drop them.  All other translators MUST NOT drop those
+   |  packets unless configured otherwise.
 
    The default value for the configuration option controlling the
    translation of these non-globally reachable IPv4 addresses using the
@@ -307,7 +316,8 @@ Table of Contents
 
    In environments where customer-side and network-side translators are
    upgraded independently, implementations supporting the behavior
-   defined in this document can safely coexist with legacy translators.
+   defined in this document can safely coexist with legacy translators
+   (onces which follow recommendations in Section 3.1 of [RFC6052]}).
    To fully benefit from the changes proposed in this document, both the
    CLAT and the PLAT must support the updated behavior.  If a CLAT
    implements the new behavior while the PLAT does not, the CLAT will
@@ -395,7 +405,16 @@ Table of Contents
 
    Forwarding of packets with non-globally reachable destination
    addresses, when done on purpose, requires adequate routing policies
-   to be enforced at the translator and/or its servicing routers.
+   to be enforced at the translator and/or its servicing routers.  In
+   particular, operators utilizing the WKP to translate non-globally
+   reachable IPv4 address need to ensure that:
+
+   *  IPv4 packets with non-globally reachable addresses are not leaked
+      outside of the domain;
+
+   *  IPv6 packets with the destination addresses from the WKP range are
+      routed to the translators and are not leaked outside of the
+      domain.
 
 5.  Security Considerations
 
@@ -462,6 +481,10 @@ Table of Contents
               DOI 10.17487/RFC6052, October 2010,
               <https://www.rfc-editor.org/rfc/rfc6052>.
 
+   [RFC6145]  Li, X., Bao, C., and F. Baker, "IP/ICMP Translation
+              Algorithm", RFC 6145, DOI 10.17487/RFC6145, April 2011,
+              <https://www.rfc-editor.org/rfc/rfc6145>.
+
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
@@ -476,6 +499,14 @@ Table of Contents
    [EID5547]  "Errata ID 5547: NAT64 Well-Known Prefix SHOULD NOT be
               used for Private Use IPv4 Addresses", n.d.,
               <https://www.rfc-editor.org/errata/eid5547>.
+
+   [I-D.ietf-v6ops-claton]
+              Colitti, L., Linkova, J., and T. Jensen, "464XLAT
+              Customer-side Translator (CLAT): Node Behavior and
+              Recommendations", Work in Progress, Internet-Draft, draft-
+              ietf-v6ops-claton-16, 5 March 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-
+              claton-16>.
 
    [I-D.ietf-v6ops-rfc6146-bis]
               Bagnulo, M., Matthews, P., and J. P. Martinez, "Stateful
@@ -617,8 +648,8 @@ Acknowledgments
    Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti,
    Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh
    Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick
-   Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew
-   Yourtchenko for their helpful comments and suggestions on this
+   Mevzek, Jordi Palet, Suraj Sharma, Ketan Talaulikar, XiPeng Xiao, and
+   Andrew Yourtchenko for their helpful comments and suggestions on this
    document.
 
 Authors' Addresses
