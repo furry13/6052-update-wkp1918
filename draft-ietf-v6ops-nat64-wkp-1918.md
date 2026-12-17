@@ -61,15 +61,12 @@ informative:
 
 This document modifies the deployment guidance provided in Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
 that IPv4/IPv6 Translators must not use the Well-Known Prefix 64:ff9b::/96
-to represent non-globally reachable IPv4 addresses, such as those defined
-in RFC 1918 (Address Allocation for Private Internets) or listed in Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries).
-This change enables IPv6-only nodes to reach IPv4-only services
-with specific non-globally reachable addresses
+to represent non-globally reachable IPv4 addresses, definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address Registries) and RFC 8190 (Updates to the Special-Purpose IP Address Registries).
+This change enables IPv6-only nodes to reach IPv4-only services with non-globally reachable addresses
 by leveraging the Well-Known Prefix.
 
 This document updates RFC 6052 to allow packets in which an address is composed of the
-Well-Known Prefix and specific non-globally reachable IPv4 addresses to be
-translated.
+Well-Known Prefix and non-globally reachable IPv4 addresses to be translated.
 
 --- middle
 
@@ -123,7 +120,7 @@ The Local-Use prefix is similar to the WKP as it is not unique and can be reused
 At the same time, as Local-Use prefix is different from the WKP,  the restrictions on the use of the WKP described in Section 3.1 of {{RFC6052}}} do not apply to the Local-Use prefix.
 However, combining the WKP with the Local-Use prefix or just using the Local-Use prefix alone introduces exactly the same challenges as using the WKP with an NSP or using an NSP alone.
 
-Prohibiting the WKP from representing private IPv4 addresses [RFC1918] and shared addresses [RFC6598]
+Prohibiting the WKP from representing private IPv4 addresses {{RFC1918}} and shared addresses {{RFC6598}}
 offers no substantial benefit to some IPv6-only or IPv6-mostly deployments.
 It might also complicate network design and the behavior of nodes.
 
@@ -132,7 +129,7 @@ networks, it is desirable to allow translators to use a single prefix
 (including the WKP) to represent IPv4 addresses regardless of their
 globally reachable or non-globally reachable status.
 In particular, allowing translators to use the WKP to represent
-private IPv4 addresses (e.g., [RFC1918] and [RFC6598]) will improve
+private IPv4 addresses (e.g., {{RFC1918}} and {{RFC6598}}) will improve
 the utility of the WKP in enterprise networks.
 
 This document updates {{!RFC6052}} to relax a restriction on the use of the WKP ({{update}}). {{sec-example}} provides examples to illustrate the updated behavior.
@@ -145,11 +142,15 @@ Note that while other documents (such as {{?RFC6877}}) mention limitations on us
 ## Terminology
 
 This document reuses terms defined in {{!RFC6052}} and {{!RFC8190}}.
+Additionally it uses the following terms, loosely based {{RFC6877}}:
+
+* CLAT: a customer-side translator that complies with {{!RFC6145}}. CLAT behaviour is specified in {{?I-D.ietf-v6ops-claton}}.
+* PLAT: PLAT is provider-side translator that complies with {{?I-D.ietf-v6ops-rfc6146-bis}}. It translates global IPv6 addresses to IPv4 addresses, and vice versa.
 
 
 # RFC 6052 Update {#update}
 
-This document updates {{Section 3.1 of !RFC6052}} ("Restrictions on the Use of the
+This document updates the first paragraph of {{Section 3.1 of !RFC6052}} ("Restrictions on the Use of the
 Well-Known Prefix") as follows. {{security}} discusses recommendations for existing implementations in more detail.
 
 OLD TEXT:
@@ -163,20 +164,19 @@ OLD TEXT:
 NEW TEXT:
 
 {: quote}
-> The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses,
->listed in [RFC1918] and [RFC6598].
+> The Well-Known Prefix MAY be used by address translators to represent non-globally reachable IPv4 addresses
+>(ones listed in the IANA IPv4 Special-Purpose Address Space Registry {{RFC6890}} with the 'Globally Reachable' value {{RFC8190}} set to 'false').
 >
 > Client-side translators (CLATs) that do not provide a corresponding configuration option,
 > MUST translate packets in which an
 > address is composed of the Well-Known Prefix and these non-globally reachable
-> IPv4 addresses (defined in [RFC1918] and [RFC6598]) by default.
+> IPv4 addresses by default.
 >
 > Provider-side translators (PLATs) MUST translate such packets
-> unless the corresponding configuration option is set to disable translation
-> of such packets.
+> unless the corresponding configuration option is set to drop such packets.
 > Because administrators may rely on dropping these packets as an
 > implicit security policy, the translator MUST provide a configuration option
-> to disable translation of such packets.
+> to disable translation of such packets and drop them.
 > All other translators MUST NOT drop those packets unless configured otherwise.
 
 
@@ -236,7 +236,7 @@ ipv4only.arpa, specified by {{?RFC7050}}.
 
 ## Coexistence and Incremental Deployment
 
-In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators.
+In environments where customer-side and network-side translators are upgraded independently, implementations supporting the behavior defined in this document can safely coexist with legacy translators (onces which follow recommendations in Section 3.1 of {{RFC6052}}}).
 To fully benefit from the changes proposed in this document, both the CLAT and the PLAT must support the updated behavior.
 If a CLAT implements the new behavior while the PLAT does not, the CLAT will emit translated IPv6 packets containing RFC 1918 addresses that the legacy PLAT will drop, resulting in an end-to-end outcome effectively identical to the pre-update state.
 If a CLAT does not support those changes, communication remains restricted to legacy behavior regardless of whether the PLAT has been upgraded.
@@ -283,6 +283,10 @@ Moreover, operators should ensure (e.g., by enforcing explicit configuration or 
 These recommendations may not be easily followed for unmanaged translators (e.g., CLAT).
 
 Forwarding of packets with non-globally reachable destination addresses, when done on purpose, requires adequate routing policies to be enforced at the translator and/or its servicing routers.
+In particular, operators utilizing the WKP to translate non-globally reachable IPv4 address need to ensure that:
+
+* IPv4 packets with non-globally reachable addresses are not leaked outside of the domain;
+* IPv6 packets with the destination addresses from the WKP range are routed to the translators and are not leaked outside of the domain.
 
 # Security Considerations {#security}
 
@@ -388,4 +392,4 @@ administrative policy configures it to drop such packets.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, Ketan Talaulikar, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
