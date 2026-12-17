@@ -19,11 +19,9 @@ Abstract
    Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
    that IPv4/IPv6 Translators must not use the Well-Known Prefix
    64:ff9b::/96 to represent non-globally reachable IPv4 addresses,
-   definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address
-   Registries) and RFC 8190 (Updates to the Special-Purpose IP Address
-   Registries).  This change enables IPv6-only nodes to reach IPv4-only
-   services with non-globally reachable addresses by leveraging the
-   Well-Known Prefix.
+   defined in the IANA "IPv4 Special-Purpose Address Space" registry.
+   This change enables IPv6-only nodes to reach IPv4-only services with
+   non-globally reachable addresses by leveraging the Well-Known Prefix.
 
    This document updates RFC 6052 to allow packets in which an address
    is composed of the Well-Known Prefix and non-globally reachable IPv4
@@ -199,14 +197,15 @@ Table of Contents
 2.1.  Terminology
 
    This document reuses terms defined in [RFC6052] and [RFC8190].
+
    Additionally it uses the following terms, loosely based [RFC6877]:
 
-   *  CLAT: a customer-side translator that complies with [RFC6145].
-      CLAT behaviour is specified in [I-D.ietf-v6ops-claton].
+   *  CLAT: a customer-side translator that complies with [RFC7915].
+      CLAT behaviour is further specified in [I-D.ietf-v6ops-claton].
 
    *  PLAT: PLAT is provider-side translator that complies with
-      [I-D.ietf-v6ops-rfc6146-bis].  It translates global IPv6 addresses
-      to IPv4 addresses, and vice versa.
+      [I-D.ietf-v6ops-rfc6146-bis].  It translates IPv6 addresses to
+      IPv4 addresses, and vice versa.
 
 3.  RFC 6052 Update
 
@@ -227,8 +226,9 @@ Table of Contents
 
    |  The Well-Known Prefix MAY be used by address translators to
    |  represent non-globally reachable IPv4 addresses (ones listed in
-   |  the IANA IPv4 Special-Purpose Address Space Registry [RFC6890]
-   |  with the 'Globally Reachable' value [RFC8190] set to 'false').
+   |  the IANA "IPv4 Special-Purpose Address Space" registry
+   |  [IANA-IPv4-Special] with the 'Globally Reachable' value [RFC8190]
+   |  set to 'false').
    |  
    |  Client-side translators (CLATs) that do not provide a
    |  corresponding configuration option, MUST translate packets in
@@ -317,15 +317,15 @@ Table of Contents
    In environments where customer-side and network-side translators are
    upgraded independently, implementations supporting the behavior
    defined in this document can safely coexist with legacy translators
-   (onces which follow recommendations in Section 3.1 of [RFC6052]}).
-   To fully benefit from the changes proposed in this document, both the
-   CLAT and the PLAT must support the updated behavior.  If a CLAT
-   implements the new behavior while the PLAT does not, the CLAT will
-   emit translated IPv6 packets containing RFC 1918 addresses that the
-   legacy PLAT will drop, resulting in an end-to-end outcome effectively
-   identical to the pre-update state.  If a CLAT does not support those
-   changes, communication remains restricted to legacy behavior
-   regardless of whether the PLAT has been upgraded.
+   (i.e., translators which follow recommendations in Section 3.1 of
+   [RFC6052]}).  To fully benefit from the changes proposed in this
+   document, both the CLAT and the PLAT must support the updated
+   behavior.  If a CLAT implements the new behavior while the PLAT does
+   not, the CLAT will emit translated IPv6 packets containing RFC 1918
+   addresses that the legacy PLAT will drop, resulting in an end-to-end
+   outcome effectively identical to the pre-update state.  If a CLAT
+   does not support those changes, communication remains restricted to
+   legacy behavior regardless of whether the PLAT has been upgraded.
 
    Consequently, an incremental rollout is straightforward and fully
    backward-compatible.  Once an operator enables the updated behavior
@@ -393,7 +393,7 @@ Table of Contents
    mechanism to expose their default value for handling non-globally
    reachable addresses (e.g., as a managed object such as a YANG
    augmentation to [RFC8512]).  Such augmentations are out of scope for
-   this document and will be specified separately.
+   this document.
 
    Moreover, operators should ensure (e.g., by enforcing explicit
    configuration or using the mechanism described in Section 4.6.2 of
@@ -407,7 +407,7 @@ Table of Contents
    addresses, when done on purpose, requires adequate routing policies
    to be enforced at the translator and/or its servicing routers.  In
    particular, operators utilizing the WKP to translate non-globally
-   reachable IPv4 address need to ensure that:
+   reachable IPv4 addresses need to ensure that:
 
    *  IPv4 packets with non-globally reachable addresses are not leaked
       outside of the domain;
@@ -471,6 +471,11 @@ Table of Contents
 
 7.1.  Normative References
 
+   [IANA-IPv4-Special]
+              IANA, "IPv4 Special-Purpose Address Space", n.d.,
+              <https://www.iana.org/assignments/iana-ipv4-special-
+              registry>.
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -481,9 +486,10 @@ Table of Contents
               DOI 10.17487/RFC6052, October 2010,
               <https://www.rfc-editor.org/rfc/rfc6052>.
 
-   [RFC6145]  Li, X., Bao, C., and F. Baker, "IP/ICMP Translation
-              Algorithm", RFC 6145, DOI 10.17487/RFC6145, April 2011,
-              <https://www.rfc-editor.org/rfc/rfc6145>.
+   [RFC7915]  Bao, C., Li, X., Baker, F., Anderson, T., and F. Gont,
+              "IP/ICMP Translation Algorithm", RFC 7915,
+              DOI 10.17487/RFC7915, June 2016,
+              <https://www.rfc-editor.org/rfc/rfc7915>.
 
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
