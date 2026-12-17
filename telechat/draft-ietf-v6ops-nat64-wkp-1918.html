@@ -1319,7 +1319,16 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <h3 id="name-terminology">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
         </h3>
-<p id="section-2.1-1">This document reuses terms defined in <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> and <span>[<a href="#RFC8190" class="cite xref">RFC8190</a>]</span>.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">This document reuses terms defined in <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> and <span>[<a href="#RFC8190" class="cite xref">RFC8190</a>]</span>.
+Additionally it uses the following terms, loosely based <span>[<a href="#RFC6877" class="cite xref">RFC6877</a>]</span>:<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2.1-2.1">
+            <p id="section-2.1-2.1.1">CLAT: a customer-side translator that complies with <span>[<a href="#RFC6145" class="cite xref">RFC6145</a>]</span>. CLAT behaviour is specified in <span>[<a href="#I-D.ietf-v6ops-claton" class="cite xref">I-D.ietf-v6ops-claton</a>]</span>.<a href="#section-2.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.1-2.2">
+            <p id="section-2.1-2.2.1">PLAT: PLAT is provider-side translator that complies with <span>[<a href="#I-D.ietf-v6ops-rfc6146-bis" class="cite xref">I-D.ietf-v6ops-rfc6146-bis</a>]</span>. It translates global IPv6 addresses to IPv4 addresses, and vice versa.<a href="#section-2.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 </section>
@@ -1347,11 +1356,10 @@ listed in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <s
 address is composed of the Well-Known Prefix and these non-globally reachable
 IPv4 addresses (defined in <span>[<a href="#RFC1918" class="cite xref">RFC1918</a>]</span> and <span>[<a href="#RFC6598" class="cite xref">RFC6598</a>]</span>) by default.<a href="#section-3-5.2" class="pilcrow">¶</a></p>
 <p id="section-3-5.3">Provider-side translators (PLATs) <span class="bcp14">MUST</span> translate such packets
-unless the corresponding configuration option is set to disable translation
-of such packets.
+unless the corresponding configuration option is set to drop such packets.
 Because administrators may rely on dropping these packets as an
 implicit security policy, the translator <span class="bcp14">MUST</span> provide a configuration option
-to disable translation of such packets.
+to disable translation of such packets and drop them.
 All other translators <span class="bcp14">MUST NOT</span> drop those packets unless configured otherwise.<a href="#section-3-5.3" class="pilcrow">¶</a></p>
 </blockquote>
 <p id="section-3-6">The default value for the configuration option controlling the translation of these non-globally reachable IPv4 addresses using the WKP may vary.
@@ -1577,6 +1585,10 @@ NAT64 translation can obscure the actual source address of a network flow. Conse
         <dd>
 <span class="refAuthor">Bao, C.</span>, <span class="refAuthor">Huitema, C.</span>, <span class="refAuthor">Bagnulo, M.</span>, <span class="refAuthor">Boucadair, M.</span>, and <span class="refAuthor">X. Li</span>, <span class="refTitle">"IPv6 Addressing of IPv4/IPv6 Translators"</span>, <span class="seriesInfo">RFC 6052</span>, <span class="seriesInfo">DOI 10.17487/RFC6052</span>, <time datetime="2010-10" class="refDate">October 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6052">https://www.rfc-editor.org/rfc/rfc6052</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC6145">[RFC6145]</dt>
+        <dd>
+<span class="refAuthor">Li, X.</span>, <span class="refAuthor">Bao, C.</span>, and <span class="refAuthor">F. Baker</span>, <span class="refTitle">"IP/ICMP Translation Algorithm"</span>, <span class="seriesInfo">RFC 6145</span>, <span class="seriesInfo">DOI 10.17487/RFC6145</span>, <time datetime="2011-04" class="refDate">April 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6145">https://www.rfc-editor.org/rfc/rfc6145</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
@@ -1597,6 +1609,10 @@ NAT64 translation can obscure the actual source address of a network flow. Conse
 <dt id="EID5547">[EID5547]</dt>
         <dd>
 <span class="refTitle">"Errata ID 5547: NAT64 Well-Known Prefix SHOULD NOT be used for Private Use IPv4 Addresses"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.rfc-editor.org/errata/eid5547">https://www.rfc-editor.org/errata/eid5547</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-v6ops-claton">[I-D.ietf-v6ops-claton]</dt>
+        <dd>
+<span class="refAuthor">Colitti, L.</span>, <span class="refAuthor">Linkova, J.</span>, and <span class="refAuthor">T. Jensen</span>, <span class="refTitle">"464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-claton-16</span>, <time datetime="2026-03-05" class="refDate">5 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-claton-16">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-claton-16</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-v6ops-rfc6146-bis">[I-D.ietf-v6ops-rfc6146-bis]</dt>
         <dd>
