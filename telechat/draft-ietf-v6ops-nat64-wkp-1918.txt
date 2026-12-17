@@ -315,7 +315,8 @@ Table of Contents
 
    In environments where customer-side and network-side translators are
    upgraded independently, implementations supporting the behavior
-   defined in this document can safely coexist with legacy translators.
+   defined in this document can safely coexist with legacy translators
+   (onces which follow recommendations in Section 3.1 of [RFC6052]}).
    To fully benefit from the changes proposed in this document, both the
    CLAT and the PLAT must support the updated behavior.  If a CLAT
    implements the new behavior while the PLAT does not, the CLAT will
