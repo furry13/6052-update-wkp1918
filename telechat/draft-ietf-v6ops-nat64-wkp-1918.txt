@@ -18,16 +18,16 @@ Abstract
    This document modifies the deployment guidance provided in
    Section 3.1 of RFC 6052 (IPv6 Addressing of IPv4/IPv6 Translators)
    that IPv4/IPv6 Translators must not use the Well-Known Prefix
-   64:ff9b::/96 to represent non-globally reachable IPv4 addresses, such
-   as those defined in RFC 1918 (Address Allocation for Private
-   Internets) or listed in Section 2.2.2 of RFC 6890 (Special-Purpose IP
-   Address Registries).  This change enables IPv6-only nodes to reach
-   IPv4-only services with specific non-globally reachable addresses by
-   leveraging the Well-Known Prefix.
+   64:ff9b::/96 to represent non-globally reachable IPv4 addresses,
+   definedin Section 2.2.2 of RFC 6890 (Special-Purpose IP Address
+   Registries) and RFC 8190 (Updates to the Special-Purpose IP Address
+   Registries).  This change enables IPv6-only nodes to reach IPv4-only
+   services with non-globally reachable addresses by leveraging the
+   Well-Known Prefix.
 
    This document updates RFC 6052 to allow packets in which an address
-   is composed of the Well-Known Prefix and specific non-globally
-   reachable IPv4 addresses to be translated.
+   is composed of the Well-Known Prefix and non-globally reachable IPv4
+   addresses to be translated.
 
 About This Document
 
@@ -210,9 +210,10 @@ Table of Contents
 
 3.  RFC 6052 Update
 
-   This document updates Section 3.1 of [RFC6052] ("Restrictions on the
-   Use of the Well-Known Prefix") as follows.  Section 5 discusses
-   recommendations for existing implementations in more detail.
+   This document updates the first paragraph of Section 3.1 of [RFC6052]
+   ("Restrictions on the Use of the Well-Known Prefix") as follows.
+   Section 5 discusses recommendations for existing implementations in
+   more detail.
 
    OLD TEXT:
 
@@ -225,14 +226,14 @@ Table of Contents
    NEW TEXT:
 
    |  The Well-Known Prefix MAY be used by address translators to
-   |  represent non-globally reachable IPv4 addresses, listed in
-   |  [RFC1918] and [RFC6598].
+   |  represent non-globally reachable IPv4 addresses (ones listed in
+   |  the IANA IPv4 Special-Purpose Address Space Registry [RFC6890]
+   |  with the 'Globally Reachable' value [RFC8190] set to 'false').
    |  
    |  Client-side translators (CLATs) that do not provide a
    |  corresponding configuration option, MUST translate packets in
    |  which an address is composed of the Well-Known Prefix and these
-   |  non-globally reachable IPv4 addresses (defined in [RFC1918] and
-   |  [RFC6598]) by default.
+   |  non-globally reachable IPv4 addresses by default.
    |  
    |  Provider-side translators (PLATs) MUST translate such packets
    |  unless the corresponding configuration option is set to drop such
@@ -404,7 +405,16 @@ Table of Contents
 
    Forwarding of packets with non-globally reachable destination
    addresses, when done on purpose, requires adequate routing policies
-   to be enforced at the translator and/or its servicing routers.
+   to be enforced at the translator and/or its servicing routers.  In
+   particular, operators utilizing the WKP to translate non-globally
+   reachable IPv4 address need to ensure that:
+
+   *  IPv4 packets with non-globally reachable addresses are not leaked
+      outside of the domain;
+
+   *  IPv6 packets with the destination addresses from the WKP range are
+      routed to the translators and are not leaked outside of the
+      domain.
 
 5.  Security Considerations
 
