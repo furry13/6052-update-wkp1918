@@ -648,8 +648,8 @@ Acknowledgments
    Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti,
    Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh
    Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick
-   Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew
-   Yourtchenko for their helpful comments and suggestions on this
+   Mevzek, Jordi Palet, Suraj Sharma, Ketan Talaulikar, XiPeng Xiao, and
+   Andrew Yourtchenko for their helpful comments and suggestions on this
    document.
 
 Authors' Addresses
