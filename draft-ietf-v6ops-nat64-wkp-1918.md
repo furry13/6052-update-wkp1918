@@ -392,4 +392,4 @@ administrative policy configures it to drop such packets.
 # Acknowledgments
 {:numbered="false"}
 
-The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
+The authors would like to thank Mikael Abrahamsson, Mike Bishop, Mohamed Boucadair, Nick Buraglio, Brian Carpenter, Lorenzo Colitti, Deb Cooley, Glenn Deen, Goetz Goerisch, Wes Hardaker, Mahesh Jethanandani, Suresh Krishnan, David Lawrence, Ted Lemon, Patrick Mevzek, Jordi Palet, Suraj Sharma, Ketan Talaulikar, XiPeng Xiao, and Andrew Yourtchenko for their helpful comments and suggestions on this document.
