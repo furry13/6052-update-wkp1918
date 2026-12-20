@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T03:54:42.201871+00:00",
+  "timestamp": "2026-12-20T02:50:53.084978+00:00",
   "repo": "furry13/6052-update-wkp1918",
   "labels": [
     {
@@ -1305,7 +1305,7 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-16T22:53:53Z",
-      "updatedAt": "2026-12-17T00:27:44Z",
+      "updatedAt": "2026-12-17T12:28:22Z",
       "baseRepository": "furry13/6052-update-wkp1918",
       "baseRefName": "main",
       "baseRefOid": "8af6843a03ab87e65b6e23bbf4b3200c527730e1",
@@ -1319,7 +1319,21 @@
         "oid": "3fbe350431df10a1974715685171d8b3ccbfee1f"
       },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQNM3Es8AAAABfPIktw",
+          "commit": {
+            "abbreviatedOid": "ae65cd4"
+          },
+          "author": "wkumari",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Just for completeness / tracking - LGTM",
+          "createdAt": "2026-12-17T12:28:22Z",
+          "updatedAt": "2026-12-17T12:28:22Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 23,
@@ -1333,7 +1347,7 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-17T01:43:48Z",
-      "updatedAt": "2026-12-17T02:06:54Z",
+      "updatedAt": "2026-12-17T12:29:20Z",
       "baseRepository": "furry13/6052-update-wkp1918",
       "baseRefName": "main",
       "baseRefOid": "3fbe350431df10a1974715685171d8b3ccbfee1f",
@@ -1346,6 +1360,82 @@
       "mergeCommit": {
         "oid": "a6ab5bd3341b26af2b94ca18ab52f40abd018c57"
       },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQNM3Es8AAAABfPJ39g",
+          "commit": {
+            "abbreviatedOid": "5f1e5ed"
+          },
+          "author": "wkumari",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "Just for completeness / tracking - LGTM",
+          "createdAt": "2026-12-17T12:29:20Z",
+          "updatedAt": "2026-12-17T12:29:20Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "id": "PR_kwDOQNM3Es8AAAABXnzukg",
+      "title": "some fixes",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/24",
+      "state": "MERGED",
+      "author": "boucadair",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "* IANA special registry is normative\n* remove an obsolete RFC\n* and some nits here and there\n\nThanks for taking care of all reviews.",
+      "createdAt": "2026-12-17T05:09:17Z",
+      "updatedAt": "2026-12-17T05:14:14Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "a6ab5bd3341b26af2b94ca18ab52f40abd018c57",
+      "headRepository": "boucadair/6052-update-wkp1918",
+      "headRefName": "patch-3",
+      "headRefOid": "4591a4542aeea61c586a0e0dde27e8af19b8ceda",
+      "closedAt": "2026-12-17T05:14:14Z",
+      "mergedAt": "2026-12-17T05:14:14Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "e004d284d3871ed010d5ad139d84adfc4da79ef9"
+      },
+      "comments": [
+        {
+          "author": "furry13",
+          "authorAssociation": "OWNER",
+          "body": "Thank you!",
+          "createdAt": "2026-12-17T05:14:08Z",
+          "updatedAt": "2026-12-17T05:14:08Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 25,
+      "id": "PR_kwDOQNM3Es8AAAABX5A6lQ",
+      "title": "Clarifying special use addresses in Security consideertations",
+      "url": "https://github.com/furry13/6052-update-wkp1918/pull/25",
+      "state": "OPEN",
+      "author": "furry13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-18T00:35:05Z",
+      "updatedAt": "2026-12-18T00:42:32Z",
+      "baseRepository": "furry13/6052-update-wkp1918",
+      "baseRefName": "main",
+      "baseRefOid": "e004d284d3871ed010d5ad139d84adfc4da79ef9",
+      "headRepository": "furry13/6052-update-wkp1918",
+      "headRefName": "telechat",
+      "headRefOid": "57b9b33fa9c9824421ccfe23664ef79d6d45d41d",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
