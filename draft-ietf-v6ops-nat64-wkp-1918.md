@@ -334,6 +334,8 @@ such as Access Control Lists (ACLs), firewall policies, or NAT filtering rules m
 used to define authorized traffic patterns through the translator.
 NAT64 translation can obscure the actual source address of a network flow. Consequently, enforcing access or filtering policies for IPv4 destinations may require deploying distinct translation targets, duplicating existing policies for the WKP-equivalents of the targeted addresses, or embedding these policies directly within the NAT64 translation rules.
 
+Allowing the WKP to represent non-global IPv4 addresses means that translated IPv4 packets may contain a special or non-global IPv4 address as their source or destination. For example, an attacker could craft an IPv6 packet using 64:ff9b::127.0.0.1 as the destination or source; this packet would be translated into an IPv4 packet to 127.0.0.1 by a PLAT or from 127.0.0.1 by a CLAT. However, because this is already achievable using an NSP or the Local-Use prefix, this document introduces no new security considerations.
+
 # IANA Considerations
 
 This document has no IANA actions.
