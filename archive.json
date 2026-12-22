@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T02:50:53.084978+00:00",
+  "timestamp": "2026-12-22T04:51:59.320105+00:00",
   "repo": "furry13/6052-update-wkp1918",
   "labels": [
     {
@@ -1418,24 +1418,26 @@
       "id": "PR_kwDOQNM3Es8AAAABX5A6lQ",
       "title": "Clarifying special use addresses in Security consideertations",
       "url": "https://github.com/furry13/6052-update-wkp1918/pull/25",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "furry13",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-18T00:35:05Z",
-      "updatedAt": "2026-12-18T00:42:32Z",
+      "updatedAt": "2026-12-20T22:16:25Z",
       "baseRepository": "furry13/6052-update-wkp1918",
       "baseRefName": "main",
       "baseRefOid": "e004d284d3871ed010d5ad139d84adfc4da79ef9",
       "headRepository": "furry13/6052-update-wkp1918",
       "headRefName": "telechat",
       "headRefOid": "57b9b33fa9c9824421ccfe23664ef79d6d45d41d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-20T22:16:25Z",
+      "mergedAt": "2026-12-20T22:16:25Z",
+      "mergedBy": "furry13",
+      "mergeCommit": {
+        "oid": "806e9ff26a3ae08b56220f1725d5b0fee519d8c9"
+      },
       "comments": [],
       "reviews": []
     }
